@@ -1,6 +1,5 @@
-const GEMINI_ENDPOINT =
-  'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
-
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 const ALLOWED_CATEGORIES = new Set(['red', 'white', 'rose', 'sparkling', 'dessert']);
 
 const SCAN_PROMPT = `Você é um Sommelier Sênior especialista em vinhos internacionais, com domínio profundo de enologia, terroirs, vinícolas e harmonização gastronômica.
