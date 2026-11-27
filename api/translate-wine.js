@@ -108,9 +108,11 @@ ${JSON.stringify(inputFields, null, 2)}`;
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
+                generationConfig: {
           responseMimeType: 'application/json',
-          temperature: 0.2,
+          thinkingConfig: {
+            thinkingLevel: 'LOW',
+          },
         },
       }),
     });
