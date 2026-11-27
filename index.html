@@ -1053,6 +1053,7 @@
     let currentEstFilter = 'restaurant';
     let operatingEstId = 'est_divino';
     let currentSelectedWine = null;
+    let pendingWineI18n = null;
     let deferredInstallPrompt = null;
     let catalogViewMode = 'list'; // Alterado para 'list' como padrão
 
@@ -2165,39 +2166,56 @@
     window.processAILabelScan = async function(input) {
       const file = input.files[0];
       if (!file) return;
-      const googleApiKey = localStorage.getItem('vinnero_google_api_key');
-      if (!googleApiKey) { showToast('⚠️ Chave da API do Google não configurada!'); input.value = ''; return; }
-      showToast('🤖 IA do Google analisando o rótulo...');
-      
+      showToast('🤖 IA analisando o rótulo...');
+
       try {
-        const base64Image = await new Promise((resolve) => {
-          resizeImageToCanvas(file, 600, 600, 0.7, function(optimizedBase64) { resolve(optimizedBase64.split(',')[1]); });
+        const imageBase64 = await new Promise((resolve, reject) => {
+          resizeImageToCanvas(file, 800, 800, 0.75, function(optimizedBase64) {
+            if (!optimizedBase64 || !optimizedBase64.includes(',')) {
+              reject(new Error('Não foi possível processar a imagem selecionada.'));
+              return;
+            }
+            resolve(optimizedBase64.split(',')[1]);
+          });
         });
-        const prompt = `Analise a foto deste rótulo de vinho e retorne os dados no formato JSON exato. Retorne APENAS o JSON puro.
-        { "name": "Nome", "category": "red/white/rose/sparkling/dessert", "producer": "Produtor", "country": "País", "vintage": "Safra", "grapes": "Uvas", "tastingNotes": "Notas degustação pt-BR", "pairingSuggestion": "Harmonização pt-BR", "terroir": "Região Vinícola (ex: Mendoza, Borgonha)", "wineryHistory": "Crie uma bela e breve história descritiva da vinícola e tradição em pt-BR" }`;
 
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${googleApiKey}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: file.type || 'image/jpeg', data: base64Image } }] }] })
+        const response = await fetch('/api/scan-label', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ imageBase64, mimeType: 'image/jpeg' })
         });
-        if (!response.ok) throw new Error('API Error');
-        const data = await response.json();
-        let rawText = data.candidates[0].content.parts[0].text.replace(/```json/gi, '').replace(/```/gi, '').trim();
-        const wineData = JSON.parse(rawText);
 
-        if(wineData.name) document.getElementById('editWineName').value = wineData.name;
-        if(wineData.category) document.getElementById('editWineCategory').value = wineData.category.toLowerCase();
-        if(wineData.producer) document.getElementById('editWineProducer').value = wineData.producer;
-        if(wineData.country) document.getElementById('editWineCountry').value = wineData.country;
-        if(wineData.vintage) document.getElementById('editWineVintage').value = wineData.vintage;
-        if(wineData.grapes) document.getElementById('editWineGrapes').value = wineData.grapes;
-        if(wineData.tastingNotes) document.getElementById('editWineTasting').value = wineData.tastingNotes;
-        if(wineData.pairingSuggestion) document.getElementById('editWinePairing').value = wineData.pairingSuggestion;
-        if(wineData.terroir) document.getElementById('editWineTerroir').value = wineData.terroir;
-        if(wineData.wineryHistory) document.getElementById('editWineWineryHistory').value = wineData.wineryHistory;
-        document.getElementById('editWineLocationQuery').value = `${wineData.producer || wineData.terroir || ''}, ${wineData.country || ''}`.trim();
-        showToast('✨ Rótulo lido com sucesso pela Inteligência Artificial!');
-      } catch (e) { showToast('❌ Falha na IA. Verifique a foto e a API Key.'); } finally { input.value = ''; }
+        const wineData = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(wineData.error || 'Erro ao analisar o rótulo pela IA.');
+        }
+
+        const validCategories = ['red', 'white', 'rose', 'sparkling', 'dessert'];
+        if (wineData.name) document.getElementById('editWineName').value = wineData.name;
+        if (wineData.category && validCategories.includes(wineData.category.toLowerCase())) {
+          document.getElementById('editWineCategory').value = wineData.category.toLowerCase();
+        }
+        if (wineData.producer) document.getElementById('editWineProducer').value = wineData.producer;
+        if (wineData.country) document.getElementById('editWineCountry').value = wineData.country;
+        if (wineData.vintage) document.getElementById('editWineVintage').value = wineData.vintage;
+        if (wineData.volume) document.getElementById('editWineVolume').value = wineData.volume;
+        if (wineData.grapes) document.getElementById('editWineGrapes').value = wineData.grapes;
+        if (wineData.tastingNotes) document.getElementById('editWineTasting').value = wineData.tastingNotes;
+        if (wineData.pairingSuggestion) document.getElementById('editWinePairing').value = wineData.pairingSuggestion;
+        if (wineData.terroir) document.getElementById('editWineTerroir').value = wineData.terroir;
+        if (wineData.wineryHistory) document.getElementById('editWineWineryHistory').value = wineData.wineryHistory;
+        const fallbackMapQuery = [wineData.producer || wineData.terroir, wineData.country].filter(Boolean).join(', ');
+        if (wineData.mapQuery || fallbackMapQuery) {
+          document.getElementById('editWineLocationQuery').value = wineData.mapQuery || fallbackMapQuery;
+        }
+
+        pendingWineI18n = wineData.i18n || null;
+        showToast('✨ Rótulo identificado com sucesso pela IA!');
+      } catch (e) {
+        showToast('❌ ' + (e.message || 'Falha ao identificar o rótulo pela IA.'));
+      } finally {
+        input.value = '';
+      }
     };
 
     window.saveWineEditForm = function() {
@@ -2228,12 +2246,18 @@
         wineryHistory: document.getElementById('editWineWineryHistory').value.trim(),
         lat: isNaN(latVal) ? -33.6681 : latVal, lng: isNaN(lngVal) ? -70.6122 : lngVal,
         image: document.getElementById('editWineImageValue').value || 'https://images.unsplash.com/photo-1558001373-7b93ee48ffa0?w=1000&auto=format&fit=crop&q=80',
+        i18n: pendingWineI18n || null,
         available: true, stock: 6
       };
 
       if (wineId) {
         const idx = est.wines.findIndex(w => w.id === wineId);
-        if (idx !== -1) { wineData.available = est.wines[idx].available !== false; wineData.stock = est.wines[idx].stock || 6; est.wines[idx] = wineData; }
+        if (idx !== -1) {
+          wineData.available = est.wines[idx].available !== false;
+          wineData.stock = est.wines[idx].stock || 6;
+          wineData.i18n = pendingWineI18n || est.wines[idx].i18n || null;
+          est.wines[idx] = wineData;
+        }
       } else { est.wines.push(wineData); }
       persistState(); closeWineEditForm(); loadOperatingVenueData(); renderHub(); if (currentView === 'catalog') renderCatalog();
       showToast('Rótulo salvo com sucesso!');
@@ -2469,6 +2493,7 @@
       if (wineId) {
         const wine = (est.wines || []).find(w => w.id === wineId);
         if (!wine) return;
+        pendingWineI18n = wine.i18n || null;
         title.innerText = 'Editar Rótulo'; hiddenId.value = wine.id;
         document.getElementById('editWineName').value = wine.name || '';
         document.getElementById('editWineCategory').value = wine.category || 'red';
@@ -2489,6 +2514,7 @@
         document.getElementById('editWineLng').value = wine.lng || '';
         document.getElementById('editWineImageValue').value = wine.image || '';
       } else {
+        pendingWineI18n = null;
         title.innerText = 'Cadastrar Novo Rótulo'; hiddenId.value = '';
         document.getElementById('editWineName').value = '';
         document.getElementById('editWineCategory').value = 'red';
@@ -2512,7 +2538,7 @@
       document.getElementById('wineEditModal').classList.remove('hidden');
     };
     
-    window.closeWineEditForm = function() { document.getElementById('wineEditModal').classList.add('hidden'); };
+    window.closeWineEditForm = function() { pendingWineI18n = null; document.getElementById('wineEditModal').classList.add('hidden'); };
 
     window.promptMasterLogin = function() {
       const authModal = document.getElementById('masterAuthModal');
