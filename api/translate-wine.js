@@ -1,5 +1,11 @@
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
-const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+const DEFAULT_MODELS = ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+const RETRYABLE_STATUSES = new Set([404, 408, 429, 500, 502, 503, 504]);
+const REQUEST_TIMEOUT_MS = 12000;
+
+function getModelList() {
+  const customModel = typeof process.env.GEMINI_MODEL === 'string' ? process.env.GEMINI_MODEL.trim() : '';
+  return customModel ? [...new Set([customModel, ...DEFAULT_MODELS])] : DEFAULT_MODELS;
+}
 
 function parseRequestBody(body) {
   if (!body) return {};
@@ -29,6 +35,47 @@ function safeJsonParse(rawText) {
 
 function normalizeText(value) {
   return typeof value === 'string' ? value.trim() : '';
+}
+
+async function callGeminiWithFallback(apiKey, payload) {
+  const models = getModelList();
+  let lastError = 'Serviço de IA temporariamente indisponível. Tente novamente em instantes.';
+
+  for (const model of models) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+    try {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+
+      const data = await response.json().catch(() => null);
+
+      if (response.ok) {
+        return { ok: true, data, model };
+      }
+
+      lastError = data?.error?.message || `Erro na API Gemini (${model}, HTTP ${response.status}).`;
+
+      if (!RETRYABLE_STATUSES.has(response.status)) {
+        return { ok: false, error: lastError };
+      }
+    } catch (err) {
+      lastError =
+        err?.name === 'AbortError'
+          ? `Tempo esgotado ao consultar o modelo ${model}.`
+          : err?.message || `Falha de conexão com o modelo ${model}.`;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  return { ok: false, error: lastError };
 }
 
 module.exports = async function handler(req, res) {
@@ -103,30 +150,22 @@ Campos de entrada (JSON):
 ${JSON.stringify(inputFields, null, 2)}`;
 
   try {
-    const geminiResponse = await fetch(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(apiKey)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-                generationConfig: {
-          responseMimeType: 'application/json',
-          thinkingConfig: {
-            thinkingLevel: 'LOW',
-          },
+    const payload = {
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        responseMimeType: 'application/json',
+        thinkingConfig: {
+          thinkingLevel: 'LOW',
         },
-      }),
-    });
+      },
+    };
 
-    const geminiData = await geminiResponse.json().catch(() => null);
-
-    if (!geminiResponse.ok) {
-      const apiErrMsg =
-        geminiData?.error?.message ||
-        `Erro na API Gemini (HTTP ${geminiResponse.status}).`;
-      return res.status(500).json({ error: apiErrMsg });
+    const geminiResult = await callGeminiWithFallback(apiKey, payload);
+    if (!geminiResult.ok) {
+      return res.status(500).json({ error: geminiResult.error });
     }
 
-    const rawText = extractGeminiText(geminiData);
+    const rawText = extractGeminiText(geminiResult.data);
     if (!rawText) {
       return res.status(500).json({ error: 'A IA não retornou tradução para os dados enviados.' });
     }
