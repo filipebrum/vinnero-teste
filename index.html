@@ -130,18 +130,18 @@
       </div>
 
       <div class="space-y-1.5">
-        <span class="text-[10px] font-bold uppercase tracking-wider text-vinnero-gold block">Acesso Responsável</span>
-        <h2 class="font-cinzel text-xl font-bold text-vinnero-wine">Você tem 18 anos ou mais?</h2>
-        <p class="text-xs text-vinnero-muted leading-relaxed">
+        <span id="txtAgeGateBadge" class="text-[10px] font-bold uppercase tracking-wider text-vinnero-gold block">Acesso Responsável</span>
+        <h2 id="txtAgeGateTitle" class="font-cinzel text-xl font-bold text-vinnero-wine">Você tem 18 anos ou mais?</h2>
+        <p id="txtAgeGateDesc" class="text-xs text-vinnero-muted leading-relaxed">
           Este catálogo contém bebidas alcoólicas. A venda e o consumo são proibidos para menores de 18 anos (Art. 81, II do ECA e Lei Federal nº 13.106/2015).
         </p>
       </div>
 
       <div class="flex flex-col sm:flex-row gap-3 pt-2">
-        <button onclick="confirmAge(false)" class="flex-1 py-3 px-4 rounded-xl border border-vinnero-wine/30 text-vinnero-wine text-xs font-semibold hover:bg-vinnero-wine/5 transition">
+        <button id="btnAgeGateNo" onclick="confirmAge(false)" class="flex-1 py-3 px-4 rounded-xl border border-vinnero-wine/30 text-vinnero-wine text-xs font-semibold hover:bg-vinnero-wine/5 transition">
           Não, sou menor
         </button>
-        <button onclick="confirmAge(true)" class="flex-1 py-3 px-4 rounded-xl bg-vinnero-wine text-white text-xs font-bold hover:bg-vinnero-wineDark transition shadow-md">
+        <button id="btnAgeGateYes" onclick="confirmAge(true)" class="flex-1 py-3 px-4 rounded-xl bg-vinnero-wine text-white text-xs font-bold hover:bg-vinnero-wineDark transition shadow-md">
           Sim, sou maior de 18
         </button>
       </div>
@@ -169,7 +169,7 @@
         </div>
         <div>
           <span class="font-vinnero-brand text-xl sm:text-2xl font-bold tracking-[0.14em] text-vinnero-wine block leading-none">VINNERO</span>
-          <span class="text-[10px] tracking-wider text-vinnero-gold font-medium uppercase block mt-1">Carta Digital de Vinhos</span>
+          <span id="txtHeaderSubtitle" class="text-[10px] tracking-wider text-vinnero-gold font-medium uppercase block mt-1">Carta Digital de Vinhos</span>
         </div>
       </div>
 
@@ -249,7 +249,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
-          <button onclick="navigateTo('hub')" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl border border-vinnero-wine/30 text-vinnero-wine text-xs font-semibold hover:bg-vinnero-wine/5 transition">
+          <button id="btnChangeVenue" onclick="navigateTo('hub')" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl border border-vinnero-wine/30 text-vinnero-wine text-xs font-semibold hover:bg-vinnero-wine/5 transition">
             ← Trocar Local
           </button>
           <button onclick="openSommelierModal()" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl bg-vinnero-gold text-vinnero-wineDark text-xs font-bold hover:bg-vinnero-goldLight transition shadow flex items-center justify-center gap-2">
@@ -267,7 +267,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
           <div>
-            <p class="font-bold">Salão Fechado no Momento</p>
+            <p id="catClosedNoticeTitle" class="font-bold">Salão Fechado no Momento</p>
             <p id="catClosedNoticeText" class="text-amber-800 text-xs mt-0.5">Consulte abaixo os rótulos e safras para sua próxima visita.</p>
           </div>
         </div>
@@ -288,11 +288,11 @@
           <div class="flex items-center bg-white border border-vinnero-gold/30 rounded-2xl p-1 shrink-0 shadow-sm">
             <button onclick="setCatalogViewMode('cards')" id="viewModeCardsBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-vinnero-wine text-white transition flex items-center gap-1.5" title="Modo Cards (Padrão)">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-              <span>Cards</span>
+              <span id="txtViewModeCards">Cards</span>
             </button>
             <button onclick="setCatalogViewMode('list')" id="viewModeListBtn" class="px-3 py-2 rounded-xl text-xs font-medium text-vinnero-muted hover:text-vinnero-wine transition flex items-center gap-1.5" title="Modo Lista (Compacto)">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-              <span>Lista</span>
+              <span id="txtViewModeList">Lista</span>
             </button>
           </div>
         </div>
@@ -447,22 +447,22 @@
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 rounded-full bg-vinnero-wine text-vinnero-gold flex items-center justify-center font-bold text-xs">V</div>
           <div>
-            <h3 class="font-cinzel text-base sm:text-lg font-bold text-vinnero-wine">Sommelier Virtual Vinnero</h3>
-            <p class="text-[10px] text-vinnero-muted">Harmonizações com a adega do local</p>
+            <h3 id="txtSommelierModalTitle" class="font-cinzel text-base sm:text-lg font-bold text-vinnero-wine">Sommelier Virtual Vinnero</h3>
+            <p id="txtSommelierModalSubtitle" class="text-[10px] text-vinnero-muted">Harmonizações com a adega do local</p>
           </div>
         </div>
         <button onclick="closeSommelierModal()" class="text-vinnero-muted hover:text-vinnero-wine text-lg">✕</button>
       </div>
 
       <div id="sommelierChatLog" class="h-64 overflow-y-auto space-y-3 p-3 bg-white rounded-2xl border border-vinnero-gold/20 text-xs text-vinnero-charcoal">
-        <div class="bg-vinnero-cream p-3 rounded-xl border border-vinnero-gold/20">
+        <div id="sommelierWelcomeMsg" class="bg-vinnero-cream p-3 rounded-xl border border-vinnero-gold/20">
           Olá! Sou o Sommelier Virtual da Vinnero. O que você pretende saborear hoje? Conte-me seu prato ou preferência que indicarei o melhor vinho desta carta!
         </div>
       </div>
 
       <div class="flex items-center gap-2">
         <input type="text" id="sommelierInput" placeholder="Ex: Vou pedir um risoto de ossobuco..." class="flex-1 bg-white border border-vinnero-gold/30 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30" onkeypress="if(event.key === 'Enter') sendSommelierMsg()">
-        <button onclick="sendSommelierMsg()" class="px-4 py-2.5 rounded-xl bg-vinnero-wine text-white text-xs font-bold hover:bg-vinnero-wineDark transition shadow">
+        <button id="btnSommelierSend" onclick="sendSommelierMsg()" class="px-4 py-2.5 rounded-xl bg-vinnero-wine text-white text-xs font-bold hover:bg-vinnero-wineDark transition shadow">
           Enviar
         </button>
       </div>
@@ -949,16 +949,16 @@
   <div id="pwaGuideModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 hidden">
     <div class="bg-vinnero-cream border border-vinnero-gold/40 rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl space-y-4">
       <div class="w-12 h-12 mx-auto rounded-2xl bg-vinnero-wine flex items-center justify-center text-vinnero-gold font-bold">V</div>
-      <h3 class="font-cinzel text-lg font-bold text-vinnero-wine">Instalar Aplicativo Vinnero</h3>
-      <p class="text-xs text-vinnero-charcoal leading-relaxed">
+      <h3 id="txtPwaGuideTitle" class="font-cinzel text-lg font-bold text-vinnero-wine">Instalar Aplicativo Vinnero</h3>
+      <p id="txtPwaGuideSubtitle" class="text-xs text-vinnero-charcoal leading-relaxed">
         Para instalar no seu iPhone ou iPad:
       </p>
       <div class="text-xs text-left bg-white p-3.5 rounded-2xl border border-vinnero-gold/20 space-y-2">
-        <p>1. Toque no botão <strong>Compartilhar</strong> no Safari.</p>
-        <p>2. Role para baixo e selecione <strong>"Adicionar à Tela de Início"</strong>.</p>
-        <p>3. Toque em <strong>Adicionar</strong> no canto superior direito.</p>
+        <p id="txtPwaGuideStep1">1. Toque no botão <strong>Compartilhar</strong> no Safari.</p>
+        <p id="txtPwaGuideStep2">2. Role para baixo e selecione <strong>"Adicionar à Tela de Início"</strong>.</p>
+        <p id="txtPwaGuideStep3">3. Toque em <strong>Adicionar</strong> no canto superior direito.</p>
       </div>
-      <button onclick="closePwaGuideModal()" class="w-full py-2.5 rounded-xl bg-vinnero-wine text-white text-xs font-bold hover:bg-vinnero-wineDark transition">
+      <button id="btnPwaGuideClose" onclick="closePwaGuideModal()" class="w-full py-2.5 rounded-xl bg-vinnero-wine text-white text-xs font-bold hover:bg-vinnero-wineDark transition">
         Entendi
       </button>
     </div>
@@ -1054,6 +1054,9 @@
     let operatingEstId = 'est_divino';
     let currentSelectedWine = null;
     let pendingWineI18n = null;
+    let pendingWineI18nFromScan = false;
+    const translatingWineIds = new Set();
+    let isBatchTranslating = false;
     let deferredInstallPrompt = null;
     let catalogViewMode = 'list'; // Alterado para 'list' como padrão
 
@@ -1408,49 +1411,303 @@
       reader.readAsText(file);
     };
 
-    /* ==================== TRADUÇÕES INTEGRAIS (RESTAURADA) ==================== */
+    /* ==================== TRADUÇÕES INTEGRAIS (PT / EN / ES) ==================== */
+    const COUNTRY_I18N = {
+      'franca': { en: 'France', es: 'Francia' },
+      'italia': { en: 'Italy', es: 'Italia' },
+      'espanha': { en: 'Spain', es: 'España' },
+      'alemanha': { en: 'Germany', es: 'Alemania' },
+      'brasil': { en: 'Brazil', es: 'Brasil' },
+      'estados unidos': { en: 'United States', es: 'Estados Unidos' },
+      'eua': { en: 'United States', es: 'Estados Unidos' },
+      'usa': { en: 'United States', es: 'Estados Unidos' },
+      'africa do sul': { en: 'South Africa', es: 'Sudáfrica' },
+      'nova zelandia': { en: 'New Zealand', es: 'Nueva Zelanda' },
+      'australia': { en: 'Australia', es: 'Australia' },
+      'portugal': { en: 'Portugal', es: 'Portugal' },
+      'chile': { en: 'Chile', es: 'Chile' },
+      'argentina': { en: 'Argentina', es: 'Argentina' },
+      'uruguai': { en: 'Uruguay', es: 'Uruguay' },
+      'austria': { en: 'Austria', es: 'Austria' },
+      'grecia': { en: 'Greece', es: 'Grecia' },
+      'hungria': { en: 'Hungary', es: 'Hungría' },
+      'suica': { en: 'Switzerland', es: 'Suiza' },
+      'libano': { en: 'Lebanon', es: 'Líbano' },
+      'mexico': { en: 'Mexico', es: 'México' },
+      'canada': { en: 'Canada', es: 'Canadá' }
+    };
+
+    function translateCountryFallback(countryName, lang = currentLang) {
+      if (!countryName) return '';
+      if (lang === 'pt') return countryName;
+      const key = String(countryName).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return (COUNTRY_I18N[key] && COUNTRY_I18N[key][lang]) || countryName;
+    }
+
+    function getWineField(wine, field) {
+      if (!wine) return '';
+      if (field === 'name' || field === 'producer' || field === 'grapes') {
+        return wine[field] || '';
+      }
+      if (currentLang === 'pt') return wine[field] || '';
+      if (currentLang === 'en' || currentLang === 'es') {
+        const translated = wine.i18n && wine.i18n[currentLang] && wine.i18n[currentLang][field];
+        if (typeof translated === 'string' && translated.trim()) {
+          return translated.trim();
+        }
+        if (field === 'country') {
+          return translateCountryFallback(wine.country || '', currentLang);
+        }
+      }
+      return wine[field] || '';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJsSingleQuote(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function wineNeedsI18n(wine) {
+      if (!wine) return false;
+      const fields = ['country', 'tastingNotes', 'pairingSuggestion', 'wineryHistory'];
+      const nonEmpty = fields.filter(f => typeof wine[f] === 'string' && wine[f].trim().length > 0);
+      if (nonEmpty.length === 0) return false;
+      if (!wine.i18n || !wine.i18n.en || !wine.i18n.es) return true;
+      return nonEmpty.some(f => {
+        const enVal = wine.i18n.en[f];
+        const esVal = wine.i18n.es[f];
+        return !(typeof enVal === 'string' && enVal.trim()) || !(typeof esVal === 'string' && esVal.trim());
+      });
+    }
+
+    async function fetchWineTranslation(wine) {
+      if (!wine) return null;
+      try {
+        const response = await fetch('/api/translate-wine', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            country: (wine.country || '').trim(),
+            tastingNotes: (wine.tastingNotes || '').trim(),
+            pairingSuggestion: (wine.pairingSuggestion || '').trim(),
+            wineryHistory: (wine.wineryHistory || '').trim()
+          })
+        });
+        if (!response.ok) return null;
+        const data = await response.json().catch(() => null);
+        if (data && data.en && data.es) return data;
+        return null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function translateSingleWineAndSave(estId, wineId) {
+      if (!estId || !wineId || translatingWineIds.has(wineId)) return;
+      const est = establishments.find(e => e.id === estId);
+      const wine = est && est.wines ? est.wines.find(w => w.id === wineId) : null;
+      if (!wine) return;
+
+      translatingWineIds.add(wineId);
+      try {
+        const translated = await fetchWineTranslation(wine);
+        if (!translated) return;
+        const freshEst = establishments.find(e => e.id === estId);
+        const freshWine = freshEst && freshEst.wines ? freshEst.wines.find(w => w.id === wineId) : null;
+        if (!freshWine) return;
+        freshWine.i18n = translated;
+        persistState();
+        if (currentView === 'catalog' && currentEstId === estId) renderCatalog();
+        if (currentView === 'detail' && currentSelectedWine && currentSelectedWine.id === wineId) {
+          openWineDetail(wineId, true);
+        }
+      } finally {
+        translatingWineIds.delete(wineId);
+      }
+    }
+
+    async function autoTranslateMissingWinesForEst(estId) {
+      if (!estId || isBatchTranslating) return;
+      const est = establishments.find(e => e.id === estId);
+      if (!est || !Array.isArray(est.wines) || est.wines.length === 0) return;
+      const targets = est.wines.filter(w => wineNeedsI18n(w) && !translatingWineIds.has(w.id));
+      if (targets.length === 0) return;
+
+      isBatchTranslating = true;
+      let translatedCount = 0;
+      try {
+        for (const target of targets) {
+          if (translatingWineIds.has(target.id)) continue;
+          translatingWineIds.add(target.id);
+          try {
+            const translated = await fetchWineTranslation(target);
+            if (translated) {
+              const freshEst = establishments.find(e => e.id === estId);
+              const freshWine = freshEst && freshEst.wines ? freshEst.wines.find(w => w.id === target.id) : null;
+              if (freshWine) {
+                freshWine.i18n = translated;
+                translatedCount++;
+                if (currentView === 'catalog' && currentEstId === estId) renderCatalog();
+                if (currentView === 'detail' && currentSelectedWine && currentSelectedWine.id === target.id) {
+                  openWineDetail(target.id, true);
+                }
+              }
+            }
+          } finally {
+            translatingWineIds.delete(target.id);
+          }
+        }
+        if (translatedCount > 0) {
+          persistState();
+        }
+      } finally {
+        isBatchTranslating = false;
+      }
+    }
+
     const I18N_FULL = {
       pt: {
+        headerSubtitle: 'Carta Digital de Vinhos',
+        ageGateBadge: 'Acesso Responsável',
+        ageGateTitle: 'Você tem 18 anos ou mais?',
+        ageGateDesc: 'Este catálogo contém bebidas alcoólicas. A venda e o consumo são proibidos para menores de 18 anos (Art. 81, II do ECA e Lei Federal nº 13.106/2015).',
+        ageGateNo: 'Não, sou menor',
+        ageGateYes: 'Sim, sou maior de 18',
         bannerBadge: 'Carta Digital de Vinhos', bannerTitle: 'Descubra Nossos Rótulos & Experiências',
         bannerSubtitle: 'Selecione um restaurante para consultar a carta de vinhos à mesa ou explore nossas lojas especializadas.',
         filterAll: 'Todos', filterRestaurants: 'Restaurantes & Bares', filterStores: 'Lojas Especializadas',
+        venueTypeRestaurant: 'Restaurante & Bar', venueTypeStore: 'Loja Especializada',
+        whatsappService: 'Atendimento WhatsApp', directOrdersAvailable: 'Disponível para pedidos diretos', viewCatalog: 'Ver Catálogo',
+        scheduleClosedToday: 'Hoje: Fechado', scheduleLunch: 'Almoço:', scheduleDinner: 'Jantar:', scheduleTo: 'às', scheduleOnRequest: 'Horário sob consulta',
+        toastRestaurantClosed: 'Restaurante fechado no momento.', toastRestaurantClosedHours: 'Restaurante fechado no momento. Horário:',
         venuesTitle: 'Estabelecimentos', venuesDesc: 'Escolha o local para ver rótulos, safras e harmonizações',
         openWineList: 'Abrir Carta', closedSaloon: 'Salão Fechado', openNow: 'Aberto Agora', closedNow: 'Fechado',
-        available: 'Disponível', outOfStock: 'Em Falta', bottlePrice: 'Valor da Garrafa', vintage: 'Safra:', volume: 'Volume:',
+        changeVenue: '← Trocar Local',
+        closedNoticeTitle: 'Salão Fechado no Momento', closedNoticeText: 'Consulte abaixo os rótulos e safras para sua próxima visita.',
+        searchPlaceholder: 'Buscar por uva, rótulo, produtor ou país...',
+        viewModeCards: 'Cards', viewModeList: 'Lista',
+        allRegions: 'Todas as Regiões', anyType: 'Qualquer Tipo',
+        available: 'Disponível', outOfStock: 'Em Falta', bottlePrice: 'Valor da Garrafa', vintage: 'Safra:', vintageLabel: 'Safra', volume: 'Volume:',
+        detailsShort: 'Detalhes →', viewDetails: 'Ver Detalhes →', unitShort: 'un.', unitsInStock: 'un. em estoque',
+        glassShort: '🍷 Taça', halfShort: '🍾 1/2', selectedWinery: 'Vinícola Selecionada',
+        emptySection: 'Nenhum rótulo disponível nesta seção', noWinesFound: 'Nenhum vinho encontrado', clearSearchHint: 'Limpe a busca para visualizar todos os rótulos.',
         grapes: 'Uvas / Castas', tasting: 'Notas de Degustação', pairing: 'Harmonização Sugerida', terroir: 'Região Vinícola',
         wineryHistory: 'História da Vinícola', sommelierBtn: 'Sommelier Virtual', installPwa: 'Baixar App',
         cat_red: 'Tinto', cat_white: 'Branco', cat_rose: 'Rosé', cat_sparkling: 'Espumante', cat_dessert: 'Sobremesa',
         backToCatalog: '← Voltar para a Carta', halfBottleLabel: '🍾 Meia Garrafa (375ml)', glassLabel: '🍷 Taça (150ml)',
         mapTitle: 'Localização da Vinícola & Terroir', officialTerroir: 'Google Maps • Terroir Oficial', openFullMaps: 'Abrir no Google Maps completo',
-        whatsAppBuy: 'Comprar via WhatsApp da Loja', inStockStore: 'un. disponíveis para pronta entrega'
+        whatsAppBuy: 'Comprar via WhatsApp da Loja', inStockStore: 'un. disponíveis para pronta entrega',
+        notInformed: 'Não informada', tastingFallback: 'Notas em elaboração.', pairingFallback: 'Consulte o sommelier.', originFallback: 'Origem',
+        sommelierModalTitle: 'Sommelier Virtual Vinnero', sommelierModalSubtitle: 'Harmonizações com a adega do local',
+        sommelierWelcome: 'Olá! Sou o Sommelier Virtual da Vinnero. O que você pretende saborear hoje? Conte-me seu prato ou preferência que indicarei o melhor vinho desta carta!',
+        sommelierPlaceholder: 'Ex: Vou pedir um risoto de ossobuco...', sommelierSend: 'Enviar',
+        sommelierEmptyCellar: 'No momento, todos os rótulos desta carta estão em processo de reposição. Consulte nossa equipe!',
+        sommelierRecommendPrefix: 'Excelente escolha! Recomendo o',
+        sommelierDefaultNote: 'Rótulo selecionado para valorizar o perfil do prato.',
+        sommelierViewDetail: 'Ver Ficha →',
+        pwaGuideTitle: 'Instalar Aplicativo Vinnero', pwaGuideSubtitle: 'Para instalar no seu iPhone ou iPad:',
+        pwaGuideStep1: '1. Toque no botão <strong>Compartilhar</strong> no Safari.',
+        pwaGuideStep2: '2. Role para baixo e selecione <strong>"Adicionar à Tela de Início"</strong>.',
+        pwaGuideStep3: '3. Toque em <strong>Adicionar</strong> no canto superior direito.',
+        pwaGuideClose: 'Entendi'
       },
       en: {
+        headerSubtitle: 'Digital Wine List',
+        ageGateBadge: 'Responsible Access',
+        ageGateTitle: 'Are you 18 years or older?',
+        ageGateDesc: 'This catalog contains alcoholic beverages. Sale and consumption are prohibited for anyone under 18 years of age (Brazilian Law No. 13.106/2015).',
+        ageGateNo: 'No, I am under 18',
+        ageGateYes: 'Yes, I am 18 or older',
         bannerBadge: 'Digital Wine List', bannerTitle: 'Discover Our Labels & Experiences',
         bannerSubtitle: 'Select a restaurant to browse the wine list at your table or explore our specialized boutique stores.',
         filterAll: 'All', filterRestaurants: 'Restaurants & Bars', filterStores: 'Wine Boutiques',
+        venueTypeRestaurant: 'Restaurant & Bar', venueTypeStore: 'Wine Boutique',
+        whatsappService: 'WhatsApp Service', directOrdersAvailable: 'Available for direct orders', viewCatalog: 'View Catalog',
+        scheduleClosedToday: 'Today: Closed', scheduleLunch: 'Lunch:', scheduleDinner: 'Dinner:', scheduleTo: 'to', scheduleOnRequest: 'Hours upon request',
+        toastRestaurantClosed: 'Restaurant is currently closed.', toastRestaurantClosedHours: 'Restaurant is currently closed. Hours:',
         venuesTitle: 'Venues & Boutiques', venuesDesc: 'Choose a venue to view labels, vintages, and sommelier pairings',
         openWineList: 'Open Wine List', closedSaloon: 'Closed Now', openNow: 'Open Now', closedNow: 'Closed',
-        available: 'Available', outOfStock: 'Sold Out', bottlePrice: 'Bottle Price', vintage: 'Vintage:', volume: 'Volume:',
+        changeVenue: '← Change Venue',
+        closedNoticeTitle: 'Dining Room Currently Closed', closedNoticeText: 'Browse the labels and vintages below for your next visit.',
+        searchPlaceholder: 'Search by grape, label, producer, or country...',
+        viewModeCards: 'Cards', viewModeList: 'List',
+        allRegions: 'All Regions', anyType: 'Any Type',
+        available: 'Available', outOfStock: 'Sold Out', bottlePrice: 'Bottle Price', vintage: 'Vintage:', vintageLabel: 'Vintage', volume: 'Volume:',
+        detailsShort: 'Details →', viewDetails: 'View Details →', unitShort: 'un.', unitsInStock: 'units in stock',
+        glassShort: '🍷 Glass', halfShort: '🍾 Half', selectedWinery: 'Selected Winery',
+        emptySection: 'No labels available in this section', noWinesFound: 'No wines found', clearSearchHint: 'Clear your search to view all labels.',
         grapes: 'Grape Varieties', tasting: 'Tasting Notes', pairing: 'Food Pairing', terroir: 'Wine Region',
         wineryHistory: 'Winery History', sommelierBtn: 'Virtual Sommelier', installPwa: 'Install App',
         cat_red: 'Red Wine', cat_white: 'White Wine', cat_rose: 'Rosé Wine', cat_sparkling: 'Sparkling', cat_dessert: 'Dessert Wine',
         backToCatalog: '← Back to Wine List', halfBottleLabel: '🍾 Half Bottle (375ml)', glassLabel: '🍷 By the Glass (150ml)',
         mapTitle: 'Winery Location & Terroir', officialTerroir: 'Google Maps • Official Terroir', openFullMaps: 'Open in Full Google Maps',
-        whatsAppBuy: 'Order via WhatsApp Store', inStockStore: 'units available for immediate delivery'
+        whatsAppBuy: 'Order via WhatsApp Store', inStockStore: 'units available for immediate delivery',
+        notInformed: 'Not informed', tastingFallback: 'Tasting notes coming soon.', pairingFallback: 'Ask the sommelier.', originFallback: 'Origin',
+        sommelierModalTitle: 'Vinnero Virtual Sommelier', sommelierModalSubtitle: 'Pairings from the venue\'s cellar',
+        sommelierWelcome: 'Hello! I am Vinnero\'s Virtual Sommelier. What would you like to enjoy today? Tell me your dish or preference and I will recommend the best wine from this list!',
+        sommelierPlaceholder: 'E.g.: I\'m ordering ossobuco risotto...', sommelierSend: 'Send',
+        sommelierEmptyCellar: 'At the moment, all labels on this wine list are being restocked. Please ask our staff!',
+        sommelierRecommendPrefix: 'Excellent choice! I recommend',
+        sommelierDefaultNote: 'Selected label to elevate your dish profile.',
+        sommelierViewDetail: 'View Details →',
+        pwaGuideTitle: 'Install Vinnero App', pwaGuideSubtitle: 'To install on your iPhone or iPad:',
+        pwaGuideStep1: '1. Tap the <strong>Share</strong> button in Safari.',
+        pwaGuideStep2: '2. Scroll down and select <strong>"Add to Home Screen"</strong>.',
+        pwaGuideStep3: '3. Tap <strong>Add</strong> in the top right corner.',
+        pwaGuideClose: 'Got it'
       },
       es: {
+        headerSubtitle: 'Carta Digital de Vinos',
+        ageGateBadge: 'Acceso Responsable',
+        ageGateTitle: '¿Tienes 18 años o más?',
+        ageGateDesc: 'Este catálogo contiene bebidas alcohólicas. La venta y el consumo están prohibidos para menores de 18 años (Ley Federal nº 13.106/2015).',
+        ageGateNo: 'No, soy menor',
+        ageGateYes: 'Sí, soy mayor de 18',
         bannerBadge: 'Carta Digital de Vinos', bannerTitle: 'Descubra Nuestras Etiquetas y Experiencias',
-        bannerSubtitle: 'Seleccione un restaurante para consultar la carta de vinos en mesa ou explore nuestras tiendas especializadas.',
+        bannerSubtitle: 'Seleccione un restaurante para consultar la carta de vinos en mesa o explore nuestras tiendas especializadas.',
         filterAll: 'Todos', filterRestaurants: 'Restaurantes y Bares', filterStores: 'Tiendas Especializadas',
+        venueTypeRestaurant: 'Restaurante y Bar', venueTypeStore: 'Tienda Especializada',
+        whatsappService: 'Atención por WhatsApp', directOrdersAvailable: 'Disponible para pedidos directos', viewCatalog: 'Ver Catálogo',
+        scheduleClosedToday: 'Hoy: Cerrado', scheduleLunch: 'Almuerzo:', scheduleDinner: 'Cena:', scheduleTo: 'a', scheduleOnRequest: 'Horario bajo consulta',
+        toastRestaurantClosed: 'Restaurante cerrado en este momento.', toastRestaurantClosedHours: 'Restaurante cerrado en este momento. Horario:',
         venuesTitle: 'Establecimientos', venuesDesc: 'Elija el local para ver etiquetas, añadas y maridajes',
         openWineList: 'Abrir Carta', closedSaloon: 'Salón Cerrado', openNow: 'Abierto Ahora', closedNow: 'Cerrado',
-        available: 'Disponible', outOfStock: 'Agotado', bottlePrice: 'Precio de Botella', vintage: 'Añada:', volume: 'Volumen:',
+        changeVenue: '← Cambiar Local',
+        closedNoticeTitle: 'Salón Cerrado en Este Momento', closedNoticeText: 'Consulte abajo las etiquetas y añadas para su próxima visita.',
+        searchPlaceholder: 'Buscar por uva, etiqueta, productor o país...',
+        viewModeCards: 'Tarjetas', viewModeList: 'Lista',
+        allRegions: 'Todas las Regiones', anyType: 'Cualquier Tipo',
+        available: 'Disponible', outOfStock: 'Agotado', bottlePrice: 'Precio de Botella', vintage: 'Añada:', vintageLabel: 'Añada', volume: 'Volumen:',
+        detailsShort: 'Detalles →', viewDetails: 'Ver Detalles →', unitShort: 'ud.', unitsInStock: 'ud. en stock',
+        glassShort: '🍷 Copa', halfShort: '🍾 1/2', selectedWinery: 'Bodega Seleccionada',
+        emptySection: 'Ninguna etiqueta disponible en esta sección', noWinesFound: 'No se encontraron vinos', clearSearchHint: 'Borre la búsqueda para ver todas las etiquetas.',
         grapes: 'Uvas / Variedades', tasting: 'Notas de Cata', pairing: 'Maridaje Sugerido', terroir: 'Región Vinícola',
         wineryHistory: 'Historia de la Bodega', sommelierBtn: 'Sommelier Virtual', installPwa: 'Instalar App',
         cat_red: 'Vino Tinto', cat_white: 'Vino Blanco', cat_rose: 'Vino Rosado', cat_sparkling: 'Espumoso', cat_dessert: 'Vino de Postre',
         backToCatalog: '← Volver a la Carta', halfBottleLabel: '🍾 Media Botella (375ml)', glassLabel: '🍷 Copa (150ml)',
         mapTitle: 'Ubicación de la Bodega y Terroir', officialTerroir: 'Google Maps • Terroir Oficial', openFullMaps: 'Abrir en Google Maps completo',
-        whatsAppBuy: 'Comprar por WhatsApp de la Tienda', inStockStore: 'unidades disponibles para entrega rápida'
+        whatsAppBuy: 'Comprar por WhatsApp de la Tienda', inStockStore: 'unidades disponibles para entrega rápida',
+        notInformed: 'No informada', tastingFallback: 'Notas de cata en elaboración.', pairingFallback: 'Consulte al sommelier.', originFallback: 'Origen',
+        sommelierModalTitle: 'Sommelier Virtual Vinnero', sommelierModalSubtitle: 'Maridajes con la cava del local',
+        sommelierWelcome: '¡Hola! Soy el Sommelier Virtual de Vinnero. ¿Qué planea disfrutar hoy? ¡Cuénteme su plato o preferencia y le recomendaré el mejor vino de esta carta!',
+        sommelierPlaceholder: 'Ej.: Voy a pedir un risotto de ossobuco...', sommelierSend: 'Enviar',
+        sommelierEmptyCellar: 'Por el momento, todas las etiquetas de esta carta están en reposición. ¡Consulte a nuestro equipo!',
+        sommelierRecommendPrefix: '¡Excelente elección! Recomiendo',
+        sommelierDefaultNote: 'Etiqueta seleccionada para realzar el perfil del plato.',
+        sommelierViewDetail: 'Ver Ficha →',
+        pwaGuideTitle: 'Instalar Aplicación Vinnero', pwaGuideSubtitle: 'Para instalar en su iPhone o iPad:',
+        pwaGuideStep1: '1. Toque el botón <strong>Compartir</strong> en Safari.',
+        pwaGuideStep2: '2. Deslice hacia abajo y seleccione <strong>"Agregar a inicio"</strong>.',
+        pwaGuideStep3: '3. Toque en <strong>Agregar</strong> en la esquina superior derecha.',
+        pwaGuideClose: 'Entendido'
       }
     };
     function tf(key) { return (I18N_FULL[currentLang] && I18N_FULL[currentLang][key]) || key; }
@@ -1465,12 +1722,25 @@
       });
       applyTranslations();
       renderHub();
-      if (currentView === 'catalog') renderCatalog();
-      if (currentView === 'detail' && currentSelectedWine) openWineDetail(currentSelectedWine.id);
+      if (currentView === 'catalog') {
+        renderCatalog();
+        if (lang !== 'pt') autoTranslateMissingWinesForEst(currentEstId);
+      }
+      if (currentView === 'detail' && currentSelectedWine) {
+        openWineDetail(currentSelectedWine.id, true);
+        if (lang !== 'pt') autoTranslateMissingWinesForEst(currentEstId);
+      }
     };
 
     function applyTranslations() {
       const setTxtSafe = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+      const setHtmlSafe = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+      setTxtSafe('txtHeaderSubtitle', tf('headerSubtitle'));
+      setTxtSafe('txtAgeGateBadge', tf('ageGateBadge'));
+      setTxtSafe('txtAgeGateTitle', tf('ageGateTitle'));
+      setTxtSafe('txtAgeGateDesc', tf('ageGateDesc'));
+      setTxtSafe('btnAgeGateNo', tf('ageGateNo'));
+      setTxtSafe('btnAgeGateYes', tf('ageGateYes'));
       setTxtSafe('txtBannerBadge', tf('bannerBadge'));
       setTxtSafe('txtBannerTitle', tf('bannerTitle'));
       setTxtSafe('txtBannerSubtitle', tf('bannerSubtitle'));
@@ -1478,6 +1748,13 @@
       setTxtSafe('filterEst_store', tf('filterStores'));
       setTxtSafe('txtVenuesTitle', tf('venuesTitle'));
       setTxtSafe('txtVenuesDesc', tf('venuesDesc'));
+      setTxtSafe('btnChangeVenue', tf('changeVenue'));
+      setTxtSafe('catClosedNoticeTitle', tf('closedNoticeTitle'));
+      setTxtSafe('catClosedNoticeText', tf('closedNoticeText'));
+      const searchInput = document.getElementById('wineSearchInput');
+      if (searchInput) searchInput.placeholder = tf('searchPlaceholder');
+      setTxtSafe('txtViewModeCards', tf('viewModeCards'));
+      setTxtSafe('txtViewModeList', tf('viewModeList'));
       setTxtSafe('txtBtnSommelier', tf('sommelierBtn'));
       setTxtSafe('txtPwaInstall', tf('installPwa'));
       setTxtSafe('btnBackToCatalog', tf('backToCatalog'));
@@ -1495,6 +1772,18 @@
       setTxtSafe('txtDetailOfficialTerroirBadge', tf('officialTerroir'));
       setTxtSafe('txtDetailOpenFullMaps', tf('openFullMaps'));
       setTxtSafe('txtDetailWhatsAppBtn', tf('whatsAppBuy'));
+      setTxtSafe('txtSommelierModalTitle', tf('sommelierModalTitle'));
+      setTxtSafe('txtSommelierModalSubtitle', tf('sommelierModalSubtitle'));
+      setTxtSafe('sommelierWelcomeMsg', tf('sommelierWelcome'));
+      const somInput = document.getElementById('sommelierInput');
+      if (somInput) somInput.placeholder = tf('sommelierPlaceholder');
+      setTxtSafe('btnSommelierSend', tf('sommelierSend'));
+      setTxtSafe('txtPwaGuideTitle', tf('pwaGuideTitle'));
+      setTxtSafe('txtPwaGuideSubtitle', tf('pwaGuideSubtitle'));
+      setHtmlSafe('txtPwaGuideStep1', tf('pwaGuideStep1'));
+      setHtmlSafe('txtPwaGuideStep2', tf('pwaGuideStep2'));
+      setHtmlSafe('txtPwaGuideStep3', tf('pwaGuideStep3'));
+      setTxtSafe('btnPwaGuideClose', tf('pwaGuideClose'));
     }
 
     /* ==================== HUB & DADOS DEFAULT ==================== */
@@ -1637,13 +1926,13 @@
       document.getElementById('catEstName').innerText = est.name;
       document.getElementById('catEstCity').innerText = est.city || 'Nova Lima, MG';
       document.getElementById('catEstLogo').src = est.logo;
-      document.getElementById('catEstTypeBadge').innerText = est.type === 'store' ? tf('filterStores') : 'Restaurante & Bar';
+      document.getElementById('catEstTypeBadge').innerText = est.type === 'store' ? tf('venueTypeStore') : tf('venueTypeRestaurant');
       
       const badge = document.getElementById('catEstStatusBadge');
       const closedNotice = document.getElementById('catClosedNotice');
       if (est.type === 'store') {
         badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
-        badge.innerText = 'Atendimento WhatsApp';
+        badge.innerText = tf('whatsappService');
         closedNotice.classList.add('hidden');
       } else {
         if (isVenueOpen(est)) {
@@ -1678,7 +1967,9 @@
       let html1 = `<button onclick="setFilterState('country', 'all')" class="px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 ${filterState.country === 'all' ? 'bg-vinnero-wine text-white' : 'bg-white text-vinnero-muted border border-vinnero-gold/20'}">${tf('filterAll')}</button>`;
       countries.forEach(c => {
         const isActive = filterState.country === c;
-        html1 += `<button onclick="setFilterState('country', '${c}')" class="px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 ${isActive ? 'bg-vinnero-wine text-white' : 'bg-white text-vinnero-muted border border-vinnero-gold/20'}">${c}</button>`;
+        const sampleWine = est.wines.find(w => w.country === c && w.i18n && w.i18n[currentLang] && w.i18n[currentLang].country);
+        const countryLabel = sampleWine ? getWineField(sampleWine, 'country') : translateCountryFallback(c, currentLang);
+        html1 += `<button onclick="setFilterState('country', '${escapeJsSingleQuote(c)}')" class="px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 ${isActive ? 'bg-vinnero-wine text-white' : 'bg-white text-vinnero-muted border border-vinnero-gold/20'}">${escapeHtml(countryLabel)}</button>`;
       });
       r1.innerHTML = html1;
 
@@ -1687,10 +1978,10 @@
         const regions = [...new Set(winesInCountry.map(w => w.terroir).filter(Boolean))].sort();
         
         if (regions.length > 0) {
-          let html2 = `<button onclick="setFilterState('region', 'all')" class="px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 ${filterState.region === 'all' ? 'bg-vinnero-gold text-vinnero-wineDark' : 'bg-vinnero-cream text-vinnero-muted border border-vinnero-gold/20'}">Todas as Regiões</button>`;
+          let html2 = `<button onclick="setFilterState('region', 'all')" class="px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 ${filterState.region === 'all' ? 'bg-vinnero-gold text-vinnero-wineDark' : 'bg-vinnero-cream text-vinnero-muted border border-vinnero-gold/20'}">${tf('allRegions')}</button>`;
           regions.forEach(r => {
             const isActive = filterState.region === r;
-            html2 += `<button onclick="setFilterState('region', '${r}')" class="px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 ${isActive ? 'bg-vinnero-gold text-vinnero-wineDark' : 'bg-vinnero-cream text-vinnero-muted border border-vinnero-gold/20'}">${r}</button>`;
+            html2 += `<button onclick="setFilterState('region', '${escapeJsSingleQuote(r)}')" class="px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 ${isActive ? 'bg-vinnero-gold text-vinnero-wineDark' : 'bg-vinnero-cream text-vinnero-muted border border-vinnero-gold/20'}">${escapeHtml(r)}</button>`;
           });
           r2.innerHTML = html2;
           r2.classList.remove('hidden');
@@ -1700,7 +1991,7 @@
       if (filterState.country !== 'all' && filterState.region !== 'all') {
          const cats = ['all', 'red', 'white', 'rose', 'sparkling', 'dessert'];
          let html3 = cats.map(c => {
-           const label = c === 'all' ? 'Qualquer Tipo' : formatCategoryNameFull(c);
+           const label = c === 'all' ? tf('anyType') : formatCategoryNameFull(c);
            const isActive = filterState.type === c;
            return `<button onclick="setFilterState('type', '${c}')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition whitespace-nowrap shrink-0 ${isActive ? 'bg-vinnero-charcoal text-white' : 'bg-white text-vinnero-muted border border-vinnero-gold/10'}">${label}</button>`;
          }).join('');
@@ -1714,7 +2005,7 @@
       if (!grid) return;
       const est = establishments.find(e => e.id === currentEstId) || establishments[0];
       if (!est || !est.wines || est.wines.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-12 text-center bg-white rounded-3xl border border-vinnero-gold/20 p-6 space-y-2"><p class="font-cinzel text-base font-bold text-vinnero-wine">Nenhum rótulo disponível nesta seção</p></div>`; return;
+        grid.innerHTML = `<div class="col-span-full py-12 text-center bg-white rounded-3xl border border-vinnero-gold/20 p-6 space-y-2"><p class="font-cinzel text-base font-bold text-vinnero-wine">${tf('emptySection')}</p></div>`; return;
       }
       const isRestaurant = est.type === 'restaurant';
       const filteredWines = est.wines.filter(w => {
@@ -1723,13 +2014,14 @@
         if (filterState.type !== 'all' && w.category !== filterState.type) return false;
         if (wineSearchQuery) {
           const term = wineSearchQuery;
-          if (!(w.name||'').toLowerCase().includes(term) && !(w.producer||'').toLowerCase().includes(term) && !(w.terroir||'').toLowerCase().includes(term) && !(w.country||'').toLowerCase().includes(term) && !(w.grapes||'').toLowerCase().includes(term)) { return false; }
+          const translatedCountry = getWineField(w, 'country').toLowerCase();
+          if (!(w.name||'').toLowerCase().includes(term) && !(w.producer||'').toLowerCase().includes(term) && !(w.terroir||'').toLowerCase().includes(term) && !(w.country||'').toLowerCase().includes(term) && !translatedCountry.includes(term) && !(w.grapes||'').toLowerCase().includes(term)) { return false; }
         }
         return true;
       });
 
       if (filteredWines.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-10 text-center bg-white rounded-3xl border border-vinnero-gold/20 p-6 space-y-2"><p class="font-cinzel text-sm sm:text-base font-bold text-vinnero-wine">Nenhum vinho encontrado</p><p class="text-xs text-vinnero-muted">Limpe a busca para visualizar todos os rótulos.</p></div>`; return;
+        grid.innerHTML = `<div class="col-span-full py-10 text-center bg-white rounded-3xl border border-vinnero-gold/20 p-6 space-y-2"><p class="font-cinzel text-sm sm:text-base font-bold text-vinnero-wine">${tf('noWinesFound')}</p><p class="text-xs text-vinnero-muted">${tf('clearSearchHint')}</p></div>`; return;
       }
 
       // RENDERIZAÇÃO CONDICIONAL: MODO LISTA VS MODO CARDS
@@ -1745,10 +2037,11 @@
           } else {
             const inStock = (wine.stock > 0 && isAvail);
             const badgeClass = inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800';
-            const badgeText = inStock ? `${wine.stock} un.` : `✕`;
+            const badgeText = inStock ? `${wine.stock} ${tf('unitShort')}` : `✕`;
             badgeHtml = `<span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${badgeText}</span>`;
           }
           const formattedPrice = `R$ ${Number(wine.price || 0).toFixed(2).replace('.', ',')}`;
+          const displayCountry = getWineField(wine, 'country') || translateCountryFallback('Chile');
 
           return `
             <div onclick="openWineDetail('${wine.id}')" class="group cursor-pointer bg-white rounded-2xl p-4 border border-vinnero-gold/25 hover:border-vinnero-gold shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-between gap-4 w-full">
@@ -1758,16 +2051,16 @@
                 </div>
                 <div class="min-w-0">
                   <div class="flex items-center gap-2">
-                    <span class="text-[9px] font-semibold text-vinnero-gold uppercase tracking-wider">${formatCategoryNameFull(wine.category)} • ${wine.country || 'Chile'}</span>
+                    <span class="text-[9px] font-semibold text-vinnero-gold uppercase tracking-wider">${formatCategoryNameFull(wine.category)} • ${displayCountry}</span>
                     ${badgeHtml}
                   </div>
                   <h3 class="font-cinzel text-sm sm:text-base font-bold text-vinnero-wine group-hover:text-vinnero-wineDark transition truncate mt-0.5">${wine.name}</h3>
-                  <p class="text-[11px] text-vinnero-muted truncate">${wine.producer || 'Vinícola Selecionada'} • Safra ${wine.vintage || 'N/V'}</p>
+                  <p class="text-[11px] text-vinnero-muted truncate">${wine.producer || tf('selectedWinery')} • ${tf('vintageLabel')} ${wine.vintage || 'N/V'}</p>
                 </div>
               </div>
               <div class="text-right shrink-0">
                 <span class="font-cinzel text-base sm:text-lg font-bold text-vinnero-wine block">${formattedPrice}</span>
-                <span class="text-[10px] text-vinnero-muted group-hover:text-vinnero-gold font-semibold transition">Detalhes →</span>
+                <span class="text-[10px] text-vinnero-muted group-hover:text-vinnero-gold font-semibold transition">${tf('detailsShort')}</span>
               </div>
             </div>
           `;
@@ -1784,14 +2077,16 @@
           } else {
             const inStock = (wine.stock > 0 && isAvail);
             const badgeClass = inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800';
-            const badgeText = inStock ? `${wine.stock} un. em estoque` : `✕ ${tf('outOfStock')}`;
+            const badgeText = inStock ? `${wine.stock} ${tf('unitsInStock')}` : `✕ ${tf('outOfStock')}`;
             badgeHtml = `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${badgeClass}">${badgeText}</span>`;
           }
 
           const formattedPrice = `R$ ${Number(wine.price || 0).toFixed(2).replace('.', ',')}`;
+          const displayCountry = getWineField(wine, 'country') || translateCountryFallback('Chile');
+          const displaySnippet = getWineField(wine, 'tastingNotes') || getWineField(wine, 'pairingSuggestion') || '';
           let servingBadgesHtml = '';
-          if (wine.priceGlass && wine.priceGlass > 0) servingBadgesHtml += `<span class="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200 text-[10px] font-semibold text-stone-700">🍷 Taça R$ ${Number(wine.priceGlass).toFixed(2).replace('.', ',')}</span>`;
-          if (wine.priceHalf && wine.priceHalf > 0) servingBadgesHtml += `<span class="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200 text-[10px] font-semibold text-stone-700">🍾 1/2 R$ ${Number(wine.priceHalf).toFixed(2).replace('.', ',')}</span>`;
+          if (wine.priceGlass && wine.priceGlass > 0) servingBadgesHtml += `<span class="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200 text-[10px] font-semibold text-stone-700">${tf('glassShort')} R$ ${Number(wine.priceGlass).toFixed(2).replace('.', ',')}</span>`;
+          if (wine.priceHalf && wine.priceHalf > 0) servingBadgesHtml += `<span class="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200 text-[10px] font-semibold text-stone-700">${tf('halfShort')} R$ ${Number(wine.priceHalf).toFixed(2).replace('.', ',')}</span>`;
 
           return `
             <div onclick="openWineDetail('${wine.id}')" class="group cursor-pointer bg-white rounded-3xl p-5 border border-vinnero-gold/25 hover:border-vinnero-gold shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between w-full min-w-0 overflow-hidden">
@@ -1802,11 +2097,11 @@
                 </div>
                 <div class="w-full min-w-0">
                   <div class="flex items-center gap-1.5 text-[10px] font-semibold text-vinnero-gold uppercase tracking-wider truncate">
-                    <span>${formatCategoryNameFull(wine.category)}</span> • <span>${wine.country || 'Chile'}</span>
+                    <span>${formatCategoryNameFull(wine.category)}</span> • <span>${displayCountry}</span>
                   </div>
                   <h3 class="font-cinzel text-base sm:text-lg font-bold text-vinnero-wine mt-0.5 group-hover:text-vinnero-wineDark transition truncate">${wine.name}</h3>
-                  <p class="text-xs text-vinnero-muted truncate mt-0.5">${wine.producer || 'Vinícola Selecionada'}</p>
-                  <p class="text-[11px] text-vinnero-charcoal/80 line-clamp-2 mt-2 leading-relaxed">${wine.tastingNotes || wine.pairingSuggestion || ''}</p>
+                  <p class="text-xs text-vinnero-muted truncate mt-0.5">${wine.producer || tf('selectedWinery')}</p>
+                  <p class="text-[11px] text-vinnero-charcoal/80 line-clamp-2 mt-2 leading-relaxed">${displaySnippet}</p>
                 </div>
               </div>
               <div class="pt-4 border-t border-vinnero-gold/15 mt-4 w-full min-w-0">
@@ -1815,7 +2110,7 @@
                     <span class="text-[9px] uppercase font-bold text-vinnero-muted block leading-none">${tf('bottlePrice')}</span>
                     <span class="font-cinzel text-lg font-bold text-vinnero-wine block mt-1">${formattedPrice}</span>
                   </div>
-                  <button class="px-3.5 py-1.5 rounded-xl bg-vinnero-wine text-white text-xs font-bold group-hover:bg-vinnero-wineDark transition shadow-sm shrink-0">Ver Detalhes →</button>
+                  <button class="px-3.5 py-1.5 rounded-xl bg-vinnero-wine text-white text-xs font-bold group-hover:bg-vinnero-wineDark transition shadow-sm shrink-0">${tf('viewDetails')}</button>
                 </div>
                 ${servingBadgesHtml ? `<div class="flex flex-wrap gap-1 pt-1">${servingBadgesHtml}</div>` : ''}
               </div>
@@ -1836,29 +2131,34 @@
       if (externalLink) externalLink.href = `https://www.google.com/maps/search/?api=1&query=${encodedQuery}`;
     }
 
-    window.openWineDetail = function(wineId) {
+    window.openWineDetail = function(wineId, isRefresh = false) {
       const est = establishments.find(e => e.id === currentEstId);
-      const wine = est.wines.find(w => w.id === wineId);
-      if(!wine) return;
+      const wine = est && est.wines ? est.wines.find(w => w.id === wineId) : null;
+      if (!wine) return;
       currentSelectedWine = wine;
 
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+      const displayCountry = getWineField(wine, 'country') || translateCountryFallback('Chile');
+      const displayTasting = getWineField(wine, 'tastingNotes') || tf('tastingFallback');
+      const displayPairing = getWineField(wine, 'pairingSuggestion') || tf('pairingFallback');
+      const displayHistory = getWineField(wine, 'wineryHistory');
+
       document.getElementById('detailWineImg').src = wine.image || 'https://images.unsplash.com/photo-1558001373-7b93ee48ffa0?w=1000&auto=format&fit=crop&q=80';
       setTxt('detailWineCategory', formatCategoryNameFull(wine.category));
-      setTxt('detailWineCountry', wine.country || 'Chile');
+      setTxt('detailWineCountry', displayCountry);
       setTxt('detailWineName', wine.name || '');
       setTxt('detailWineProducer', wine.producer || '');
       setTxt('detailWinePrice', `R$ ${Number(wine.price || 0).toFixed(2).replace('.', ',')}`);
       setTxt('detailWineVintage', wine.vintage || 'N/V');
       setTxt('detailWineVolume', wine.volume || '750ml');
-      setTxt('detailWineGrapes', wine.grapes || 'Não informada');
-      setTxt('detailWineTasting', wine.tastingNotes || 'Notas em elaboração.');
-      setTxt('detailWinePairing', wine.pairingSuggestion || 'Consulte o sommelier.');
-      setTxt('detailWineTerroir', wine.terroir || 'Não informada');
+      setTxt('detailWineGrapes', wine.grapes || tf('notInformed'));
+      setTxt('detailWineTasting', displayTasting);
+      setTxt('detailWinePairing', displayPairing);
+      setTxt('detailWineTerroir', wine.terroir || tf('notInformed'));
 
       const historySection = document.getElementById('detailWineryHistorySection');
-      if (wine.wineryHistory && wine.wineryHistory.trim().length > 0) {
-        document.getElementById('detailWineWineryHistory').innerText = wine.wineryHistory;
+      if (displayHistory && displayHistory.trim().length > 0) {
+        document.getElementById('detailWineWineryHistory').innerText = displayHistory;
         historySection.classList.remove('hidden');
       } else { historySection.classList.add('hidden'); }
 
@@ -1868,7 +2168,7 @@
       if (wine.priceGlass && wine.priceGlass > 0) { setTxt('detailWineGlassPrice', `R$ ${Number(wine.priceGlass).toFixed(2).replace('.', ',')}`); if (glassBox) glassBox.classList.remove('hidden'); } else if (glassBox) { glassBox.classList.add('hidden'); }
 
       const coordsLabel = document.getElementById('detailWineCoordsLabel');
-      if (coordsLabel) coordsLabel.innerText = wine.mapQuery || `${wine.producer || 'Origem'}, ${wine.country || ''}`;
+      if (coordsLabel) coordsLabel.innerText = wine.mapQuery || `${wine.producer || tf('originFallback')}, ${displayCountry}`;
 
       const isRestaurant = est.type === 'restaurant';
       const stockBadge = document.getElementById('detailStockBadge');
@@ -1885,9 +2185,14 @@
       const storeBox = document.getElementById('detailStoreActionBox');
       if (storeBox) { isRestaurant ? storeBox.classList.add('hidden') : storeBox.classList.remove('hidden'); }
 
-      navigateTo('detail');
-      renderWineryGoogleMap(wine);
-      trackAnalyticsEvent('visualizacao_vinho', { wine_id: wine.id, wine_name: wine.name, wine_category: wine.category });
+      if (!isRefresh) {
+        navigateTo('detail');
+        renderWineryGoogleMap(wine);
+        trackAnalyticsEvent('visualizacao_vinho', { wine_id: wine.id, wine_name: wine.name, wine_category: wine.category });
+      }
+      if (currentLang !== 'pt' && wineNeedsI18n(wine)) {
+        translateSingleWineAndSave(est.id, wine.id);
+      }
     };
 
     window.handleStoreWhatsAppOrder = function() {
@@ -1895,11 +2200,18 @@
       if (!est || !currentSelectedWine) return;
       trackAnalyticsEvent('clique_whatsapp', { wine_id: currentSelectedWine.id, wine_name: currentSelectedWine.name });
       const phone = est.phone || '31988887777';
-      const msg = encodeURIComponent(`Olá! Gostaria de encomendar uma garrafa de ${currentSelectedWine.name} (R$ ${Number(currentSelectedWine.price).toFixed(2)}) vista na carta digital.`);
+      const priceText = `R$ ${Number(currentSelectedWine.price || 0).toFixed(2).replace('.', ',')}`;
+      const rawMsg =
+        currentLang === 'en'
+          ? `Hello! I would like to order a bottle of ${currentSelectedWine.name} (${priceText}) seen on the digital wine list.`
+          : currentLang === 'es'
+            ? `¡Hola! Me gustaría pedir una botella de ${currentSelectedWine.name} (${priceText}) vista en la carta digital.`
+            : `Olá! Gostaria de encomendar uma garrafa de ${currentSelectedWine.name} (${priceText}) vista na carta digital.`;
+      const msg = encodeURIComponent(rawMsg);
       window.open(`https://wa.me/55${phone}?text=${msg}`, '_blank');
     };
 
-    /* ==================== SOMMELIER VIRTUAL RESTAURADO ==================== */
+    /* ==================== SOMMELIER VIRTUAL MULTILÍNGUE ==================== */
     window.openSommelierModal = function() { document.getElementById('sommelierModal').classList.remove('hidden'); };
     window.closeSommelierModal = function() { document.getElementById('sommelierModal').classList.add('hidden'); };
     window.sendSommelierMsg = function() {
@@ -1908,7 +2220,7 @@
       if (!text) return;
 
       const chatLog = document.getElementById('sommelierChatLog');
-      chatLog.innerHTML += `<div class="bg-vinnero-wine/10 p-2.5 rounded-xl text-vinnero-wine font-medium text-right">${text}</div>`;
+      chatLog.innerHTML += `<div class="bg-vinnero-wine/10 p-2.5 rounded-xl text-vinnero-wine font-medium text-right">${escapeHtml(text)}</div>`;
       input.value = '';
 
       const est = establishments.find(e => e.id === currentEstId) || establishments[0];
@@ -1916,7 +2228,7 @@
 
       if (availableWines.length === 0) {
         setTimeout(() => {
-          chatLog.innerHTML += `<div class="bg-vinnero-cream p-3 rounded-xl border border-vinnero-gold/30 text-vinnero-charcoal leading-relaxed">No momento, todos os rótulos desta carta estão em processo de reposição. Consulte nossa equipe!</div>`;
+          chatLog.innerHTML += `<div class="bg-vinnero-cream p-3 rounded-xl border border-vinnero-gold/30 text-vinnero-charcoal leading-relaxed">${tf('sommelierEmptyCellar')}</div>`;
           chatLog.scrollTop = chatLog.scrollHeight;
         }, 500); return;
       }
@@ -1924,22 +2236,43 @@
       setTimeout(() => {
         const query = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         const foodProfiles = {
-          carne_vermelha: ['carne', 'picanha', 'bife', 'ancho', 'chorizo', 'filet', 'mignon', 'costela', 'churrasco', 'cordeiro', 'angus', 'wagyu'],
-          aves_massas: ['frango', 'galeto', 'pato', 'ave', 'massa', 'pasta', 'risoto', 'espaguete', 'lasanha', 'nhoque', 'ravioli', 'queijo', 'cogumelo', 'funghi', 'ossobuco'],
-          peixes_mar: ['peixe', 'salmao', 'bacalhau', 'robalo', 'tilapia', 'mar', 'frutos do mar', 'camarao', 'lagosta', 'polvo', 'lula', 'ostra', 'ceviche', 'sushi'],
-          leves_saladas: ['salada', 'folhas', 'carpaccio', 'bruschetta', 'aperitivo', 'entrada', 'vegetariano', 'legumes'],
-          doces_sobremesas: ['sobremesa', 'doce', 'chocolate', 'torta', 'petit gateau', 'pudim', 'sorvete', 'fruta']
+          carne_vermelha: [
+            'carne', 'picanha', 'bife', 'ancho', 'chorizo', 'filet', 'mignon', 'costela', 'churrasco', 'cordeiro', 'angus', 'wagyu',
+            'steak', 'beef', 'lamb', 'ribeye', 'sirloin', 'brisket', 'pork', 'bbq', 'barbecue', 'meat', 'red meat',
+            'cordero', 'res', 'vacuno', 'asado', 'parrilla', 'solomillo', 'entrecot', 'costilla', 'cerdo'
+          ],
+          aves_massas: [
+            'frango', 'galeto', 'pato', 'ave', 'massa', 'pasta', 'risoto', 'risotto', 'espaguete', 'lasanha', 'nhoque', 'ravioli', 'queijo', 'cogumelo', 'funghi', 'ossobuco',
+            'chicken', 'duck', 'poultry', 'turkey', 'cheese', 'mushroom', 'truffle', 'spaghetti', 'lasagna', 'gnocchi', 'pizza',
+            'pollo', 'pavo', 'queso', 'setas', 'champinon', 'trufa', 'fideos', 'tallarines', 'lasana', 'noquis'
+          ],
+          peixes_mar: [
+            'peixe', 'salmao', 'bacalhau', 'robalo', 'tilapia', 'mar', 'frutos do mar', 'camarao', 'lagosta', 'polvo', 'lula', 'ostra', 'ceviche', 'sushi',
+            'fish', 'salmon', 'cod', 'sea bass', 'tuna', 'seafood', 'shrimp', 'prawns', 'lobster', 'octopus', 'squid', 'calamari', 'oyster', 'scallops', 'crab',
+            'pescado', 'bacalao', 'atun', 'lubina', 'mariscos', 'camaron', 'gambas', 'langosta', 'pulpo', 'calamar', 'ostras'
+          ],
+          leves_saladas: [
+            'salada', 'folhas', 'carpaccio', 'bruschetta', 'aperitivo', 'entrada', 'vegetariano', 'legumes',
+            'salad', 'greens', 'starter', 'appetizer', 'vegetarian', 'vegan', 'vegetables', 'veggies', 'light', 'fresh',
+            'ensalada', 'verduras', 'entrante', 'ligero', 'fresco'
+          ],
+          doces_sobremesas: [
+            'sobremesa', 'doce', 'chocolate', 'torta', 'petit gateau', 'pudim', 'sorvete', 'fruta',
+            'dessert', 'sweet', 'cake', 'pie', 'tart', 'ice cream', 'fruit', 'pastry', 'brownie', 'tiramisu',
+            'postre', 'dulce', 'pastel', 'helado', 'flan'
+          ]
         };
 
         let scoredWines = availableWines.map(w => {
           let score = 0;
-          const wName = (w.name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-          const wGrapes = (w.grapes || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-          const wTasting = (w.tastingNotes || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-          const wPairing = (w.pairingSuggestion || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          const norm = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          const wName = norm(w.name);
+          const wGrapes = norm(w.grapes);
+          const wTasting = norm(`${w.tastingNotes || ''} ${getWineField(w, 'tastingNotes')}`);
+          const wPairing = norm(`${w.pairingSuggestion || ''} ${getWineField(w, 'pairingSuggestion')}`);
           const wCat = (w.category || '').toLowerCase();
 
-          if (wName.includes(query) || query.includes(wName)) score += 50;
+          if (wName && (wName.includes(query) || query.includes(wName))) score += 50;
           if (wGrapes.split(/[,/ ]+/).some(g => g.length > 3 && query.includes(g))) score += 40;
           if (wPairing.split(/[,/ ]+/).some(p => p.length > 3 && query.includes(p))) score += 35;
           if (wTasting.split(/[,/ ]+/).some(t => t.length > 3 && query.includes(t))) score += 20;
@@ -1964,14 +2297,14 @@
         }
 
         const priceFormatted = `R$ ${Number(selectedWine.price || 0).toFixed(2).replace('.', ',')}`;
-        const pairingNote = selectedWine.tastingNotes || selectedWine.pairingSuggestion || 'Rótulo selecionado para valorizar o perfil do prato.';
+        const pairingNote = getWineField(selectedWine, 'tastingNotes') || getWineField(selectedWine, 'pairingSuggestion') || tf('sommelierDefaultNote');
 
         chatLog.innerHTML += `
           <div class="bg-vinnero-cream p-3 rounded-xl border border-vinnero-gold/30 text-vinnero-charcoal leading-relaxed space-y-1.5">
-            <p>Excelente escolha! Recomendo o <strong>${selectedWine.name}</strong> (${selectedWine.volume || '750ml'} - ${priceFormatted}).</p>
+            <p>${tf('sommelierRecommendPrefix')} <strong>${selectedWine.name}</strong> (${selectedWine.volume || '750ml'} - ${priceFormatted}).</p>
             <p class="text-[11px] text-vinnero-muted italic bg-white p-2 rounded-lg border border-vinnero-gold/20">💡 <em>${pairingNote}</em></p>
             <div class="pt-1 flex justify-end">
-              <button onclick="closeSommelierModal(); openWineDetail('${selectedWine.id}')" class="px-3 py-1 rounded-lg bg-vinnero-wine text-white text-[11px] font-bold hover:bg-vinnero-wineDark transition shadow-sm">Ver Ficha →</button>
+              <button onclick="closeSommelierModal(); openWineDetail('${selectedWine.id}')" class="px-3 py-1 rounded-lg bg-vinnero-wine text-white text-[11px] font-bold hover:bg-vinnero-wineDark transition shadow-sm">${tf('sommelierViewDetail')}</button>
             </div>
           </div>
         `;
@@ -2210,6 +2543,7 @@
         }
 
         pendingWineI18n = wineData.i18n || null;
+        pendingWineI18nFromScan = Boolean(wineData.i18n);
         showToast('✨ Rótulo identificado com sucesso pela IA!');
       } catch (e) {
         showToast('❌ ' + (e.message || 'Falha ao identificar o rótulo pela IA.'));
@@ -2250,17 +2584,32 @@
         available: true, stock: 6
       };
 
+      const usedFreshScanI18n = pendingWineI18nFromScan && Boolean(wineData.i18n);
+      let translatableChanged = false;
+
       if (wineId) {
         const idx = est.wines.findIndex(w => w.id === wineId);
         if (idx !== -1) {
-          wineData.available = est.wines[idx].available !== false;
-          wineData.stock = est.wines[idx].stock || 6;
-          wineData.i18n = pendingWineI18n || est.wines[idx].i18n || null;
+          const prev = est.wines[idx];
+          translatableChanged =
+            (prev.country || '').trim() !== wineData.country ||
+            (prev.tastingNotes || '').trim() !== wineData.tastingNotes ||
+            (prev.pairingSuggestion || '').trim() !== wineData.pairingSuggestion ||
+            (prev.wineryHistory || '').trim() !== wineData.wineryHistory;
+          wineData.available = prev.available !== false;
+          wineData.stock = prev.stock || 6;
+          wineData.i18n = pendingWineI18n || prev.i18n || null;
           est.wines[idx] = wineData;
         }
       } else { est.wines.push(wineData); }
+
+      const shouldAutoTranslate = !usedFreshScanI18n && (translatableChanged || wineNeedsI18n(wineData));
       persistState(); closeWineEditForm(); loadOperatingVenueData(); renderHub(); if (currentView === 'catalog') renderCatalog();
       showToast('Rótulo salvo com sucesso!');
+
+      if (shouldAutoTranslate) {
+        translateSingleWineAndSave(est.id, wineData.id);
+      }
     };
 
     window.deleteWineFromOp = function(wineId) {
@@ -2355,11 +2704,11 @@
       const jsDay = now.getDay();
       const currentDay = jsDay === 0 ? 7 : jsDay;
       const s = est.weeklySchedule && est.weeklySchedule[currentDay];
-      if (!s || !s.active) return 'Hoje: Fechado';
+      if (!s || !s.active) return tf('scheduleClosedToday');
       const parts = [];
-      if (s.lunchOpen && s.lunchClose) parts.push(`Almoço: ${s.lunchOpen} às ${s.lunchClose}`);
-      if (s.dinnerOpen && s.dinnerClose) parts.push(`Jantar: ${s.dinnerOpen} às ${s.dinnerClose}`);
-      return parts.join(' | ') || 'Horário sob consulta';
+      if (s.lunchOpen && s.lunchClose) parts.push(`${tf('scheduleLunch')} ${s.lunchOpen} ${tf('scheduleTo')} ${s.lunchClose}`);
+      if (s.dinnerOpen && s.dinnerClose) parts.push(`${tf('scheduleDinner')} ${s.dinnerOpen} ${tf('scheduleTo')} ${s.dinnerClose}`);
+      return parts.join(' | ') || tf('scheduleOnRequest');
     }
 
     window.navigateTo = function(view) {
@@ -2376,7 +2725,7 @@
     window.openEstablishment = function(estId) {
       const est = establishments.find(e => e.id === estId);
       if (est && est.type === 'restaurant' && !isVenueOpen(est)) {
-        showToast('Restaurante fechado no momento.');
+        showToast(tf('toastRestaurantClosed'));
         return;
       }
       currentEstId = estId;
@@ -2385,6 +2734,9 @@
       const searchInput = document.getElementById('wineSearchInput');
       if (searchInput) searchInput.value = '';
       navigateTo('catalog');
+      if (currentLang !== 'pt') {
+        autoTranslateMissingWinesForEst(estId);
+      }
     };
 
     function renderHub() {
@@ -2401,9 +2753,9 @@
         let statusBadgeHtml = ''; let scheduleText = ''; let actionBtnText = '';
 
         if (isStore) {
-          statusBadgeHtml = `<span class="text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Atendimento WhatsApp</span>`;
-          scheduleText = 'Disponível para pedidos diretos';
-          actionBtnText = 'Ver Catálogo';
+          statusBadgeHtml = `<span class="text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${tf('whatsappService')}</span>`;
+          scheduleText = tf('directOrdersAvailable');
+          actionBtnText = tf('viewCatalog');
         } else {
           const statusClass = open ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800';
           const statusText = open ? tf('openNow') : tf('closedNow');
@@ -2412,13 +2764,14 @@
           actionBtnText = open ? tf('openWineList') : tf('closedSaloon');
         }
 
-        const typeText = isStore ? 'Loja Especializada' : 'Restaurante & Bar';
+        const typeText = isStore ? tf('venueTypeStore') : tf('venueTypeRestaurant');
         const isClickable = isStore || open;
         const cardCursorClass = isClickable ? 'cursor-pointer hover:border-vinnero-gold hover:shadow-xl' : 'cursor-not-allowed opacity-75';
         const btnStyleClass = isClickable ? 'bg-vinnero-wine text-white group-hover:bg-vinnero-wineDark' : 'bg-stone-300 text-stone-500 cursor-not-allowed';
+        const closedToastMsg = escapeJsSingleQuote(`${tf('toastRestaurantClosedHours')} ${scheduleText}`);
 
         return `
-          <div onclick="${isClickable ? `openEstablishment('${est.id}')` : `showToast('Restaurante fechado no momento. Horário: ${scheduleText}')`}" class="group ${cardCursorClass} bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-vinnero-gold/30 shadow-sm transition-all duration-300 flex flex-col justify-between h-full w-full min-w-0 overflow-hidden box-border">
+          <div onclick="${isClickable ? `openEstablishment('${est.id}')` : `showToast('${closedToastMsg}')`}" class="group ${cardCursorClass} bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-vinnero-gold/30 shadow-sm transition-all duration-300 flex flex-col justify-between h-full w-full min-w-0 overflow-hidden box-border">
             <div class="flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 w-full min-w-0">
               <div class="w-12 h-12 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl bg-vinnero-cream p-1.5 sm:p-2 border border-vinnero-gold/40 flex items-center justify-center shrink-0 shadow-inner overflow-hidden mx-auto sm:mx-0">
                 <img src="${est.logo}" alt="${est.name}" class="w-full h-full object-contain">
@@ -2494,6 +2847,7 @@
         const wine = (est.wines || []).find(w => w.id === wineId);
         if (!wine) return;
         pendingWineI18n = wine.i18n || null;
+        pendingWineI18nFromScan = false;
         title.innerText = 'Editar Rótulo'; hiddenId.value = wine.id;
         document.getElementById('editWineName').value = wine.name || '';
         document.getElementById('editWineCategory').value = wine.category || 'red';
@@ -2515,6 +2869,7 @@
         document.getElementById('editWineImageValue').value = wine.image || '';
       } else {
         pendingWineI18n = null;
+        pendingWineI18nFromScan = false;
         title.innerText = 'Cadastrar Novo Rótulo'; hiddenId.value = '';
         document.getElementById('editWineName').value = '';
         document.getElementById('editWineCategory').value = 'red';
@@ -2538,7 +2893,7 @@
       document.getElementById('wineEditModal').classList.remove('hidden');
     };
     
-    window.closeWineEditForm = function() { pendingWineI18n = null; document.getElementById('wineEditModal').classList.add('hidden'); };
+    window.closeWineEditForm = function() { pendingWineI18n = null; pendingWineI18nFromScan = false; document.getElementById('wineEditModal').classList.add('hidden'); };
 
     window.promptMasterLogin = function() {
       const authModal = document.getElementById('masterAuthModal');
@@ -2704,7 +3059,7 @@
       const estParam = params.get('est');
       if (estParam) {
         const found = establishments.find(e => e.id === estParam);
-        if (found) { if (found.type === 'restaurant' && !isVenueOpen(found)) { showToast('O restaurante está fechado.'); navigateTo('hub'); return; } openEstablishment(found.id); }
+        if (found) { if (found.type === 'restaurant' && !isVenueOpen(found)) { showToast(tf('toastRestaurantClosed')); navigateTo('hub'); return; } openEstablishment(found.id); }
       }
     }
 
