@@ -297,6 +297,22 @@
           </div>
         </div>
 
+        <!-- FILTRO POR FAIXA DE PREÇO E ORDENAÇÃO -->
+        <div class="flex items-center gap-2 w-full max-w-full">
+          <select id="winePriceFilterSelect" onchange="handlePriceFilterChange(this.value)" class="flex-1 min-w-0 bg-white border border-vinnero-gold/30 rounded-xl px-3 py-2 text-xs font-medium text-vinnero-wine shadow-sm focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30">
+            <option value="all">Todos os valores</option>
+            <option value="0-150">Até R$ 150</option>
+            <option value="150-300">R$ 150 – R$ 300</option>
+            <option value="300-600">R$ 300 – R$ 600</option>
+            <option value="600+">Acima de R$ 600</option>
+          </select>
+          <select id="wineSortSelect" onchange="handleSortOrderChange(this.value)" class="flex-1 min-w-0 bg-white border border-vinnero-gold/30 rounded-xl px-3 py-2 text-xs font-medium text-vinnero-wine shadow-sm focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30">
+            <option value="default">Padrão da Casa</option>
+            <option value="price_asc">Menor preço</option>
+            <option value="price_desc">Maior preço</option>
+          </select>
+        </div>
+
         <!-- CONTAINER DE FILTROS (GAVETA PARA TODOS: RESTAURANTES E LOJAS) -->
         <div id="dynamicFiltersContainer" class="flex flex-col gap-2 w-full max-w-full">
           <!-- Nível 1: Países -->
@@ -333,6 +349,7 @@
             <div class="flex items-center gap-2 text-xs font-semibold text-vinnero-gold uppercase tracking-wider">
               <span id="detailWineCategory">Tinto</span> • <span id="detailWineCountry">Chile</span>
             </div>
+            <div id="detailWineFeaturedBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-vinnero-gold/25 text-vinnero-wineDark border border-vinnero-gold/40 text-[10px] font-bold mt-1.5">★ Sugestão da Casa</div>
             <h1 id="detailWineName" class="font-cinzel text-2xl sm:text-3xl font-bold text-vinnero-wine mt-1">Almaviva 2019</h1>
             <p id="detailWineProducer" class="text-xs sm:text-sm text-vinnero-muted mt-0.5">Baron Philippe de Rothschild & Viña Concha y Toro</p>
           </div>
@@ -736,6 +753,13 @@
           </div>
         </div>
 
+        <div class="p-3 rounded-2xl bg-vinnero-gold/10 border border-vinnero-gold/30">
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="editWineFeatured" class="w-4 h-4 rounded border-vinnero-gold/50 text-vinnero-wine focus:ring-vinnero-wine/30">
+            <span class="font-bold text-vinnero-wine text-xs">★ Destaque / Sugestão da Casa (aparece no topo da carta)</span>
+          </label>
+        </div>
+
         <div>
           <label class="block font-bold text-vinnero-wine mb-1">Foto da Garrafa (1000x1000px Vertical)</label>
           <input type="file" id="editWineImageFile" accept="image/*" onchange="handleWineImageUpload(this)" class="w-full text-xs text-vinnero-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:bg-vinnero-wine file:text-white">
@@ -1066,6 +1090,8 @@
       region: 'all',
       type: 'all'
     };
+    let priceRangeFilter = 'all';
+    let wineSortOrder = 'default';
 
     let wineSearchQuery = '';
 
@@ -1617,7 +1643,10 @@
         pwaGuideStep1: '1. Toque no botão <strong>Compartilhar</strong> no Safari.',
         pwaGuideStep2: '2. Role para baixo e selecione <strong>"Adicionar à Tela de Início"</strong>.',
         pwaGuideStep3: '3. Toque em <strong>Adicionar</strong> no canto superior direito.',
-        pwaGuideClose: 'Entendi'
+        pwaGuideClose: 'Entendi',
+        priceAll: 'Todos os valores', price0to150: 'Até R$ 150', price150to300: 'R$ 150 – R$ 300', price300to600: 'R$ 300 – R$ 600', price600plus: 'Acima de R$ 600',
+        sortDefault: 'Padrão da Casa', sortPriceAsc: 'Menor preço', sortPriceDesc: 'Maior preço',
+        houseSuggestion: '★ Sugestão da Casa'
       },
       en: {
         headerSubtitle: 'Digital Wine List',
@@ -1662,7 +1691,10 @@
         pwaGuideStep1: '1. Tap the <strong>Share</strong> button in Safari.',
         pwaGuideStep2: '2. Scroll down and select <strong>"Add to Home Screen"</strong>.',
         pwaGuideStep3: '3. Tap <strong>Add</strong> in the top right corner.',
-        pwaGuideClose: 'Got it'
+        pwaGuideClose: 'Got it',
+        priceAll: 'All prices', price0to150: 'Up to R$ 150', price150to300: 'R$ 150 – R$ 300', price300to600: 'R$ 300 – R$ 600', price600plus: 'Above R$ 600',
+        sortDefault: 'House Order', sortPriceAsc: 'Lowest price', sortPriceDesc: 'Highest price',
+        houseSuggestion: '★ House Selection'
       },
       es: {
         headerSubtitle: 'Carta Digital de Vinos',
@@ -1707,7 +1739,10 @@
         pwaGuideStep1: '1. Toque el botón <strong>Compartir</strong> en Safari.',
         pwaGuideStep2: '2. Deslice hacia abajo y seleccione <strong>"Agregar a inicio"</strong>.',
         pwaGuideStep3: '3. Toque en <strong>Agregar</strong> en la esquina superior derecha.',
-        pwaGuideClose: 'Entendido'
+        pwaGuideClose: 'Entendido',
+        priceAll: 'Todos los precios', price0to150: 'Hasta R$ 150', price150to300: 'R$ 150 – R$ 300', price300to600: 'R$ 300 – R$ 600', price600plus: 'Más de R$ 600',
+        sortDefault: 'Orden de la Casa', sortPriceAsc: 'Menor precio', sortPriceDesc: 'Mayor precio',
+        houseSuggestion: '★ Sugerencia de la Casa'
       }
     };
     function tf(key) { return (I18N_FULL[currentLang] && I18N_FULL[currentLang][key]) || key; }
@@ -1755,6 +1790,31 @@
       if (searchInput) searchInput.placeholder = tf('searchPlaceholder');
       setTxtSafe('txtViewModeCards', tf('viewModeCards'));
       setTxtSafe('txtViewModeList', tf('viewModeList'));
+      const priceSelect = document.getElementById('winePriceFilterSelect');
+      if (priceSelect) {
+        const priceLabels = {
+          'all': tf('priceAll'),
+          '0-150': tf('price0to150'),
+          '150-300': tf('price150to300'),
+          '300-600': tf('price300to600'),
+          '600+': tf('price600plus')
+        };
+        Array.from(priceSelect.options).forEach(opt => {
+          if (priceLabels[opt.value]) opt.text = priceLabels[opt.value];
+        });
+      }
+      const sortSelect = document.getElementById('wineSortSelect');
+      if (sortSelect) {
+        const sortLabels = {
+          'default': tf('sortDefault'),
+          'price_asc': tf('sortPriceAsc'),
+          'price_desc': tf('sortPriceDesc')
+        };
+        Array.from(sortSelect.options).forEach(opt => {
+          if (sortLabels[opt.value]) opt.text = sortLabels[opt.value];
+        });
+      }
+      setTxtSafe('detailWineFeaturedBadge', tf('houseSuggestion'));
       setTxtSafe('txtBtnSommelier', tf('sommelierBtn'));
       setTxtSafe('txtPwaInstall', tf('installPwa'));
       setTxtSafe('btnBackToCatalog', tf('backToCatalog'));
@@ -1921,6 +1981,19 @@
       }
     };
 
+    window.handlePriceFilterChange = function(val) {
+      priceRangeFilter = val || 'all';
+      renderWineGrid();
+      if (priceRangeFilter !== 'all') {
+        trackAnalyticsEvent('filtro_preco', { faixa: priceRangeFilter });
+      }
+    };
+
+    window.handleSortOrderChange = function(val) {
+      wineSortOrder = val || 'default';
+      renderWineGrid();
+    };
+
     function renderCatalog() {
       const est = establishments.find(e => e.id === currentEstId) || establishments[0];
       document.getElementById('catEstName').innerText = est.name;
@@ -2012,6 +2085,13 @@
         if (filterState.country !== 'all' && w.country !== filterState.country) return false;
         if (filterState.region !== 'all' && w.terroir !== filterState.region) return false;
         if (filterState.type !== 'all' && w.category !== filterState.type) return false;
+        if (priceRangeFilter !== 'all') {
+          const p = Number(w.price || 0);
+          if (priceRangeFilter === '0-150' && !(p <= 150)) return false;
+          if (priceRangeFilter === '150-300' && !(p > 150 && p <= 300)) return false;
+          if (priceRangeFilter === '300-600' && !(p > 300 && p <= 600)) return false;
+          if (priceRangeFilter === '600+' && !(p > 600)) return false;
+        }
         if (wineSearchQuery) {
           const term = wineSearchQuery;
           const translatedCountry = getWineField(w, 'country').toLowerCase();
@@ -2024,10 +2104,19 @@
         grid.innerHTML = `<div class="col-span-full py-10 text-center bg-white rounded-3xl border border-vinnero-gold/20 p-6 space-y-2"><p class="font-cinzel text-sm sm:text-base font-bold text-vinnero-wine">${tf('noWinesFound')}</p><p class="text-xs text-vinnero-muted">${tf('clearSearchHint')}</p></div>`; return;
       }
 
+      const displayWines = [...filteredWines];
+      if (wineSortOrder === 'price_asc') {
+        displayWines.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+      } else if (wineSortOrder === 'price_desc') {
+        displayWines.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+      } else {
+        displayWines.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      }
+
       // RENDERIZAÇÃO CONDICIONAL: MODO LISTA VS MODO CARDS
       if (catalogViewMode === 'list') {
         grid.className = "flex flex-col gap-3 w-full max-w-full";
-        grid.innerHTML = filteredWines.map(wine => {
+        grid.innerHTML = displayWines.map(wine => {
           const isAvail = wine.available !== false;
           let badgeHtml = '';
           if (isRestaurant) {
@@ -2040,6 +2129,7 @@
             const badgeText = inStock ? `${wine.stock} ${tf('unitShort')}` : `✕`;
             badgeHtml = `<span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${badgeText}</span>`;
           }
+          const featuredListTag = wine.featured ? `<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-vinnero-gold/25 text-vinnero-wineDark border border-vinnero-gold/40 whitespace-nowrap">${tf('houseSuggestion')}</span>` : '';
           const formattedPrice = `R$ ${Number(wine.price || 0).toFixed(2).replace('.', ',')}`;
           const displayCountry = getWineField(wine, 'country') || translateCountryFallback('Chile');
 
@@ -2050,9 +2140,10 @@
                   <img src="${wine.image || 'https://images.unsplash.com/photo-1558001373-7b93ee48ffa0?w=1000&auto=format&fit=crop&q=80'}" alt="${wine.name}" class="h-full object-contain drop-shadow">
                 </div>
                 <div class="min-w-0">
-                  <div class="flex items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
                     <span class="text-[9px] font-semibold text-vinnero-gold uppercase tracking-wider">${formatCategoryNameFull(wine.category)} • ${displayCountry}</span>
                     ${badgeHtml}
+                    ${featuredListTag}
                   </div>
                   <h3 class="font-cinzel text-sm sm:text-base font-bold text-vinnero-wine group-hover:text-vinnero-wineDark transition truncate mt-0.5">${wine.name}</h3>
                   <p class="text-[11px] text-vinnero-muted truncate">${wine.producer || tf('selectedWinery')} • ${tf('vintageLabel')} ${wine.vintage || 'N/V'}</p>
@@ -2067,7 +2158,7 @@
         }).join('');
       } else {
         grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-full";
-        grid.innerHTML = filteredWines.map(wine => {
+        grid.innerHTML = displayWines.map(wine => {
           const isAvail = wine.available !== false;
           let badgeHtml = '';
           if (isRestaurant) {
@@ -2081,6 +2172,7 @@
             badgeHtml = `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${badgeClass}">${badgeText}</span>`;
           }
 
+          const featuredCardTag = wine.featured ? `<div class="absolute top-3 left-3"><span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-vinnero-gold text-vinnero-wineDark shadow-sm">${tf('houseSuggestion')}</span></div>` : '';
           const formattedPrice = `R$ ${Number(wine.price || 0).toFixed(2).replace('.', ',')}`;
           const displayCountry = getWineField(wine, 'country') || translateCountryFallback('Chile');
           const displaySnippet = getWineField(wine, 'tastingNotes') || getWineField(wine, 'pairingSuggestion') || '';
@@ -2093,6 +2185,7 @@
               <div class="space-y-4 w-full min-w-0">
                 <div class="relative w-full h-56 sm:h-64 rounded-2xl bg-vinnero-cream p-4 flex items-center justify-center border border-vinnero-gold/15 overflow-hidden">
                   <img src="${wine.image || 'https://images.unsplash.com/photo-1558001373-7b93ee48ffa0?w=1000&auto=format&fit=crop&q=80'}" alt="${wine.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-lg">
+                  ${featuredCardTag}
                   <div class="absolute top-3 right-3">${badgeHtml}</div>
                 </div>
                 <div class="w-full min-w-0">
@@ -2146,6 +2239,11 @@
       document.getElementById('detailWineImg').src = wine.image || 'https://images.unsplash.com/photo-1558001373-7b93ee48ffa0?w=1000&auto=format&fit=crop&q=80';
       setTxt('detailWineCategory', formatCategoryNameFull(wine.category));
       setTxt('detailWineCountry', displayCountry);
+      const featuredBadge = document.getElementById('detailWineFeaturedBadge');
+      if (featuredBadge) {
+        featuredBadge.innerText = tf('houseSuggestion');
+        wine.featured ? featuredBadge.classList.remove('hidden') : featuredBadge.classList.add('hidden');
+      }
       setTxt('detailWineName', wine.name || '');
       setTxt('detailWineProducer', wine.producer || '');
       setTxt('detailWinePrice', `R$ ${Number(wine.price || 0).toFixed(2).replace('.', ',')}`);
@@ -2328,8 +2426,10 @@
       } else {
         winesList.innerHTML = (est.wines || []).map(w => {
           const isAvail = w.available !== false;
+          const isFeatured = !!w.featured;
           const btnClass = isAvail ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white';
           const btnLabel = isAvail ? '● Disponível' : '✕ Em Falta';
+          const starBtnClass = isFeatured ? 'bg-vinnero-gold text-vinnero-wineDark hover:bg-vinnero-goldLight' : 'bg-white text-vinnero-muted border border-vinnero-gold/30 hover:text-vinnero-wine';
           return `
             <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-vinnero-gold/20 text-xs mb-2">
               <div class="min-w-0 pr-2">
@@ -2338,6 +2438,7 @@
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button onclick="toggleWineAvailability('${w.id}')" title="Alternar status no salão" class="px-2.5 py-1 rounded-lg text-xs font-bold transition shadow-sm ${btnClass}">${btnLabel}</button>
+                <button onclick="toggleWineFeatured('${w.id}')" title="${isFeatured ? 'Remover Sugestão da Casa' : 'Marcar como Sugestão da Casa'}" class="px-2 py-1 rounded-lg text-xs font-bold transition shadow-sm ${starBtnClass}">${isFeatured ? '★' : '☆'}</button>
                 <button onclick="duplicateWineFromOp('${w.id}')" title="Duplicar Rótulo" class="p-1.5 rounded-lg text-vinnero-wine hover:bg-vinnero-wine/10 border border-vinnero-gold/30 transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button>
                 <button onclick="openWineEditForm('${w.id}')" title="Editar dados" class="p-1.5 rounded-lg text-vinnero-wine hover:bg-vinnero-wine/10 border border-vinnero-gold/30 transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></button>
                 <button onclick="deleteWineFromOp('${w.id}')" title="Excluir" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 border border-rose-200 transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
@@ -2426,6 +2527,23 @@
       }
     };
 
+    window.toggleWineFeatured = function(wineId) {
+      const est = establishments.find(e => e.id === operatingEstId);
+      if (!est) return;
+      const wine = (est.wines || []).find(w => w.id === wineId);
+      if (wine) {
+        wine.featured = !wine.featured;
+        persistState();
+        loadOperatingVenueData();
+        renderHub();
+        if (currentView === 'catalog') renderCatalog();
+        if (currentView === 'detail' && currentSelectedWine && currentSelectedWine.id === wineId) {
+          openWineDetail(wineId, true);
+        }
+        showToast(wine.featured ? `★ ${wine.name} marcado como Sugestão da Casa!` : `${wine.name} removido de Sugestão da Casa.`);
+      }
+    };
+
     window.duplicateWineFromOp = function(wineId) {
       const est = establishments.find(e => e.id === operatingEstId);
       if (!est || !est.wines) return;
@@ -2452,6 +2570,7 @@
       document.getElementById('editWineLat').value = wine.lat || '';
       document.getElementById('editWineLng').value = wine.lng || '';
       document.getElementById('editWineImageValue').value = wine.image || '';
+      if (document.getElementById('editWineFeatured')) document.getElementById('editWineFeatured').checked = !!wine.featured;
       showToast('Rótulo copiado! Edite e salve.');
     };
 
@@ -2580,6 +2699,7 @@
         wineryHistory: document.getElementById('editWineWineryHistory').value.trim(),
         lat: isNaN(latVal) ? -33.6681 : latVal, lng: isNaN(lngVal) ? -70.6122 : lngVal,
         image: document.getElementById('editWineImageValue').value || 'https://images.unsplash.com/photo-1558001373-7b93ee48ffa0?w=1000&auto=format&fit=crop&q=80',
+        featured: !!(document.getElementById('editWineFeatured') && document.getElementById('editWineFeatured').checked),
         i18n: pendingWineI18n || null,
         available: true, stock: 6
       };
@@ -2730,9 +2850,15 @@
       }
       currentEstId = estId;
       filterState = { country: 'all', region: 'all', type: 'all' };
+      priceRangeFilter = 'all';
+      wineSortOrder = 'default';
       wineSearchQuery = '';
       const searchInput = document.getElementById('wineSearchInput');
       if (searchInput) searchInput.value = '';
+      const priceSelect = document.getElementById('winePriceFilterSelect');
+      if (priceSelect) priceSelect.value = 'all';
+      const sortSelect = document.getElementById('wineSortSelect');
+      if (sortSelect) sortSelect.value = 'default';
       navigateTo('catalog');
       if (currentLang !== 'pt') {
         autoTranslateMissingWinesForEst(estId);
@@ -2867,6 +2993,7 @@
         document.getElementById('editWineLat').value = wine.lat || '';
         document.getElementById('editWineLng').value = wine.lng || '';
         document.getElementById('editWineImageValue').value = wine.image || '';
+        if (document.getElementById('editWineFeatured')) document.getElementById('editWineFeatured').checked = !!wine.featured;
       } else {
         pendingWineI18n = null;
         pendingWineI18nFromScan = false;
@@ -2889,6 +3016,7 @@
         document.getElementById('editWineLat').value = '';
         document.getElementById('editWineLng').value = '';
         document.getElementById('editWineImageValue').value = 'https://images.unsplash.com/photo-1558001373-7b93ee48ffa0?w=1000&auto=format&fit=crop&q=80';
+        if (document.getElementById('editWineFeatured')) document.getElementById('editWineFeatured').checked = false;
       }
       document.getElementById('wineEditModal').classList.remove('hidden');
     };
