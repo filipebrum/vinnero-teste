@@ -574,46 +574,131 @@
         </div>
       </div>
 
-      <div id="opContent_analytics" class="space-y-4 text-xs hidden">
-        <div class="flex items-center justify-between">
-          <h4 class="font-bold text-vinnero-wine uppercase tracking-wider">Visão Geral de Acessos</h4>
-          <button onclick="loadAnalyticsData()" class="px-3 py-1.5 rounded-lg bg-vinnero-wine/10 text-vinnero-wine text-[10px] font-bold hover:bg-vinnero-wine/20 transition flex items-center gap-1">
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            Atualizar Dados
-          </button>
+      <div id="opContent_analytics" class="space-y-4 text-xs hidden w-full max-w-full overflow-x-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h4 class="font-bold text-vinnero-wine uppercase tracking-wider">Analytics & BI Pro</h4>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="loadAnalyticsData()" class="px-3 py-1.5 rounded-lg bg-vinnero-wine/10 text-vinnero-wine text-[10px] font-bold hover:bg-vinnero-wine/20 transition flex items-center gap-1">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              Atualizar Dados
+            </button>
+            <button onclick="exportAnalyticsCsv()" class="px-3 py-1.5 rounded-lg bg-vinnero-gold/20 text-vinnero-wineDark border border-vinnero-gold/40 text-[10px] font-bold hover:bg-vinnero-gold/30 transition flex items-center gap-1">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Exportar CSV
+            </button>
+          </div>
         </div>
-        
+
+        <!-- FILTRO DE PERÍODO -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="analyticsPeriod_today" onclick="setAnalyticsPeriod('today')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white text-vinnero-muted border border-vinnero-gold/30 hover:text-vinnero-wine transition">Hoje</button>
+          <button id="analyticsPeriod_7d" onclick="setAnalyticsPeriod('7d')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white text-vinnero-muted border border-vinnero-gold/30 hover:text-vinnero-wine transition">7 dias</button>
+          <button id="analyticsPeriod_30d" onclick="setAnalyticsPeriod('30d')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-vinnero-wine text-white transition shadow-sm">30 dias</button>
+          <button id="analyticsPeriod_all" onclick="setAnalyticsPeriod('all')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white text-vinnero-muted border border-vinnero-gold/30 hover:text-vinnero-wine transition">Tudo</button>
+        </div>
+
+        <!-- 1. CARDS DE KPIs -->
         <div id="analyticsMetricsGrid" class="grid grid-cols-3 gap-2 sm:gap-3">
-          <div class="bg-white p-3 sm:p-4 rounded-xl border border-vinnero-gold/30 text-center shadow-sm">
+          <div class="bg-white p-3 sm:p-4 rounded-xl border border-vinnero-gold/30 text-center shadow-sm min-w-0">
             <span class="block text-[9px] sm:text-[10px] text-vinnero-muted uppercase font-bold">Buscas na Lupa</span>
             <span id="metricTotalSearches" class="block font-cinzel text-xl sm:text-2xl text-vinnero-wine font-bold mt-1">0</span>
           </div>
-          <div class="bg-white p-3 sm:p-4 rounded-xl border border-vinnero-gold/30 text-center shadow-sm">
+          <div class="bg-white p-3 sm:p-4 rounded-xl border border-vinnero-gold/30 text-center shadow-sm min-w-0">
             <span class="block text-[9px] sm:text-[10px] text-vinnero-muted uppercase font-bold">Fichas Abertas</span>
             <span id="metricTotalViews" class="block font-cinzel text-xl sm:text-2xl text-vinnero-wine font-bold mt-1">0</span>
+            <span id="metricAvgTicket" class="block text-[9px] sm:text-[10px] text-vinnero-gold font-semibold mt-0.5 truncate">Ticket médio: —</span>
           </div>
-          <div class="bg-white p-3 sm:p-4 rounded-xl border border-vinnero-gold/30 text-center shadow-sm">
+          <div class="bg-white p-3 sm:p-4 rounded-xl border border-vinnero-gold/30 text-center shadow-sm min-w-0">
             <span class="block text-[9px] sm:text-[10px] text-vinnero-muted uppercase font-bold">Uso Sommelier</span>
             <span id="metricTotalSommelier" class="block font-cinzel text-xl sm:text-2xl text-vinnero-wine font-bold mt-1">0</span>
           </div>
-          <div id="metricWhatsappContainer" class="hidden bg-emerald-50 p-3 sm:p-4 rounded-xl border border-emerald-200 text-center shadow-sm">
+          <div id="metricWhatsappContainer" class="hidden bg-emerald-50 p-3 sm:p-4 rounded-xl border border-emerald-200 text-center shadow-sm min-w-0">
             <span class="block text-[9px] sm:text-[10px] text-emerald-800 uppercase font-bold">Acessos WhatsApp</span>
             <span id="metricTotalWhatsapp" class="block font-cinzel text-xl sm:text-2xl text-emerald-700 font-bold mt-1">0</span>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <div class="bg-white p-4 rounded-xl border border-vinnero-gold/30 shadow-sm">
+        <!-- 2. ALERTAS INTELIGENTES -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-white p-4 rounded-xl border border-amber-200/80 shadow-sm min-w-0">
+            <div class="mb-2.5">
+              <h5 class="font-bold text-vinnero-wine">Demanda Reprimida (Buscas sem Resultado)</h5>
+              <p class="text-[10px] text-vinnero-muted mt-0.5">O que seus clientes procuraram e você não tem</p>
+            </div>
+            <div id="analyticsZeroSearches" class="space-y-2 max-h-44 overflow-y-auto pr-1 text-[11px]">
+              <div class="text-vinnero-muted italic">Carregando dados...</div>
+            </div>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-rose-200/80 shadow-sm min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div>
+                <h5 class="font-bold text-vinnero-wine">Perda por Ruptura (Em Falta)</h5>
+                <p class="text-[10px] text-vinnero-muted mt-0.5">Cliques em rótulos esgotados na carta</p>
+              </div>
+              <span id="analyticsRuptureTotalBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold shrink-0">0 cliques</span>
+            </div>
+            <div id="analyticsOutOfStockClicks" class="space-y-2 max-h-44 overflow-y-auto pr-1 text-[11px]">
+              <div class="text-vinnero-muted italic">Carregando dados...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. PERFIL DE CONSUMO -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-white p-4 rounded-xl border border-vinnero-gold/30 shadow-sm min-w-0">
+            <h5 class="font-bold text-vinnero-wine mb-3">Interesse por Tipo de Vinho</h5>
+            <div id="analyticsCategoryBreakdown" class="space-y-2.5 text-[11px]">
+              <div class="text-vinnero-muted italic">Carregando dados...</div>
+            </div>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-vinnero-gold/30 shadow-sm min-w-0">
+            <h5 class="font-bold text-vinnero-wine mb-3">Faixas de Preço Mais Buscadas</h5>
+            <div id="analyticsPriceRanges" class="space-y-2.5 text-[11px]">
+              <div class="text-vinnero-muted italic">Carregando dados...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. AUDIÊNCIA & HORÁRIOS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-white p-4 rounded-xl border border-vinnero-gold/30 shadow-sm min-w-0">
+            <h5 class="font-bold text-vinnero-wine mb-3">Idiomas dos Clientes (PT / EN / ES)</h5>
+            <div id="analyticsLanguages" class="space-y-2.5 text-[11px]">
+              <div class="text-vinnero-muted italic">Carregando dados...</div>
+            </div>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-vinnero-gold/30 shadow-sm min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h5 class="font-bold text-vinnero-wine">Turnos de Pico</h5>
+              <span id="analyticsPeakDayBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-vinnero-gold/20 text-vinnero-wineDark shrink-0">Dia de pico: —</span>
+            </div>
+            <div id="analyticsPeakShifts" class="space-y-2.5 text-[11px]">
+              <div class="text-vinnero-muted italic">Carregando dados...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. RANKINGS CLÁSSICOS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-white p-4 rounded-xl border border-vinnero-gold/30 shadow-sm min-w-0">
             <h5 class="font-bold text-vinnero-wine mb-3">Top Termos Buscados</h5>
             <div id="analyticsTopSearches" class="space-y-3 max-h-48 overflow-y-auto pr-1 text-[11px]">
               <div class="text-vinnero-muted italic">Carregando dados da nuvem...</div>
             </div>
           </div>
-          <div class="bg-white p-4 rounded-xl border border-vinnero-gold/30 shadow-sm">
+          <div class="bg-white p-4 rounded-xl border border-vinnero-gold/30 shadow-sm min-w-0">
             <h5 class="font-bold text-vinnero-wine mb-3">Top Vinhos Acessados</h5>
             <div id="analyticsTopWines" class="space-y-3 max-h-48 overflow-y-auto pr-1 text-[11px]">
               <div class="text-vinnero-muted italic">Carregando dados da nuvem...</div>
             </div>
+          </div>
+        </div>
+
+        <!-- 6. TERMÔMETRO DO SOMMELIER -->
+        <div class="bg-white p-4 rounded-xl border border-vinnero-gold/30 shadow-sm min-w-0">
+          <h5 class="font-bold text-vinnero-wine mb-3">Últimas Perguntas ao Sommelier Virtual</h5>
+          <div id="analyticsSommelierFeed" class="space-y-2 max-h-56 overflow-y-auto pr-1 text-[11px]">
+            <div class="text-vinnero-muted italic">Carregando dados...</div>
           </div>
         </div>
       </div>
@@ -1276,77 +1361,424 @@
       } catch (e) { canUseWebSocket = false; }
     }
 
-    /* ==================== ANALYTICS ENGINE ==================== */
+    /* ==================== ANALYTICS ENGINE PRO ==================== */
+    let analyticsPeriodFilter = '30d';
+    let cachedAnalyticsEvents = [];
+
     async function trackAnalyticsEvent(eventType, eventData = {}) {
-      if (!supabaseClient) return; 
+      if (!supabaseClient) return;
       const estId = (currentView === 'catalog' || currentView === 'detail') ? currentEstId : operatingEstId;
       if (!estId) return;
+      const payload = Object.assign({ lang: currentLang || 'pt' }, eventData || {});
+      if (!payload.lang) payload.lang = currentLang || 'pt';
       try {
-        await supabaseClient.from('analytics_events').insert([{ establishment_id: estId, event_type: eventType, event_data: eventData }]);
+        await supabaseClient.from('analytics_events').insert([{ establishment_id: estId, event_type: eventType, event_data: payload }]);
       } catch (e) {}
     }
 
+    function getFilteredAnalyticsEvents() {
+      if (!Array.isArray(cachedAnalyticsEvents) || cachedAnalyticsEvents.length === 0) return [];
+      if (analyticsPeriodFilter === 'all') return cachedAnalyticsEvents;
+
+      const now = new Date();
+      let cutoffMs = 0;
+      if (analyticsPeriodFilter === 'today') {
+        cutoffMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      } else if (analyticsPeriodFilter === '7d') {
+        cutoffMs = now.getTime() - (7 * 24 * 60 * 60 * 1000);
+      } else if (analyticsPeriodFilter === '30d') {
+        cutoffMs = now.getTime() - (30 * 24 * 60 * 60 * 1000);
+      }
+
+      return cachedAnalyticsEvents.filter(ev => {
+        const ts = ev && ev.created_at ? new Date(ev.created_at).getTime() : 0;
+        return !isNaN(ts) && ts >= cutoffMs;
+      });
+    }
+
+    function updateAnalyticsPeriodButtons() {
+      ['today', '7d', '30d', 'all'].forEach(p => {
+        const btn = document.getElementById(`analyticsPeriod_${p}`);
+        if (!btn) return;
+        btn.className = p === analyticsPeriodFilter
+          ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-vinnero-wine text-white transition shadow-sm'
+          : 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white text-vinnero-muted border border-vinnero-gold/30 hover:text-vinnero-wine transition';
+      });
+    }
+
+    window.setAnalyticsPeriod = function(period) {
+      analyticsPeriodFilter = period || '30d';
+      updateAnalyticsPeriodButtons();
+      renderAnalyticsDashboard();
+    };
+
     window.loadAnalyticsData = async function() {
+      updateAnalyticsPeriodButtons();
+      const setErrMsg = (msg) => {
+        [
+          'analyticsZeroSearches', 'analyticsOutOfStockClicks', 'analyticsCategoryBreakdown',
+          'analyticsPriceRanges', 'analyticsLanguages', 'analyticsPeakShifts',
+          'analyticsTopSearches', 'analyticsTopWines', 'analyticsSommelierFeed'
+        ].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = `<div class="text-rose-600">${msg}</div>`;
+        });
+      };
+
       if (!supabaseClient) {
-        if(document.getElementById('analyticsTopSearches')) document.getElementById('analyticsTopSearches').innerHTML = '<div class="text-rose-600">Supabase não conectado.</div>';
-        if(document.getElementById('analyticsTopWines')) document.getElementById('analyticsTopWines').innerHTML = '<div class="text-rose-600">Supabase não conectado.</div>';
+        setErrMsg('Supabase não conectado.');
         return;
       }
       const est = establishments.find(e => e.id === operatingEstId);
       if (!est) return;
 
       try {
-        const { data, error } = await supabaseClient.from('analytics_events').select('*').eq('establishment_id', operatingEstId);
+        const { data, error } = await supabaseClient
+          .from('analytics_events')
+          .select('*')
+          .eq('establishment_id', operatingEstId)
+          .order('created_at', { ascending: false });
         if (error) throw error;
 
-        let searches = []; let views = []; let sommelierCount = 0; let whatsappCount = 0;
-        data.forEach(ev => {
-          if (ev.event_type === 'busca' && ev.event_data && ev.event_data.palavra_chave) searches.push(ev.event_data.palavra_chave.toLowerCase());
-          else if (ev.event_type === 'visualizacao_vinho' && ev.event_data && ev.event_data.wine_name) views.push(ev.event_data.wine_name);
-          else if (ev.event_type === 'pergunta_sommelier') sommelierCount++;
-          else if (ev.event_type === 'clique_whatsapp') whatsappCount++;
-        });
+        cachedAnalyticsEvents = Array.isArray(data) ? data : [];
+        renderAnalyticsDashboard();
+      } catch (e) {
+        setErrMsg('Não foi possível carregar os dados de Analytics.');
+      }
+    };
 
-        if(document.getElementById('metricTotalSearches')) document.getElementById('metricTotalSearches').innerText = searches.length;
-        if(document.getElementById('metricTotalViews')) document.getElementById('metricTotalViews').innerText = views.length;
-        if(document.getElementById('metricTotalSommelier')) document.getElementById('metricTotalSommelier').innerText = sommelierCount;
+    function renderAnalyticsDashboard() {
+      const est = establishments.find(e => e.id === operatingEstId);
+      if (!est) return;
 
-        const whatsappContainer = document.getElementById('metricWhatsappContainer');
-        const metricsGrid = document.getElementById('analyticsMetricsGrid');
-        if (whatsappContainer && metricsGrid) {
-          if (est.type === 'store') {
-            whatsappContainer.classList.remove('hidden');
-            document.getElementById('metricTotalWhatsapp').innerText = whatsappCount;
-            metricsGrid.className = "grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3";
-          } else {
-            whatsappContainer.classList.add('hidden');
-            metricsGrid.className = "grid grid-cols-3 gap-2 sm:gap-3";
-          }
+      const events = getFilteredAnalyticsEvents();
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+      const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+      const countOccurrences = (arr) => arr.reduce((acc, curr) => { acc[curr] = (acc[curr] || 0) + 1; return acc; }, {});
+
+      const formatShortDateTime = (iso) => {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mi = String(d.getMinutes()).padStart(2, '0');
+        return `${dd}/${mm} ${hh}:${mi}`;
+      };
+
+      const renderRankBars = (arr, barColor = 'bg-vinnero-gold', emptyText = 'Sem dados coletados neste período.') => {
+        if (arr.length === 0) return `<div class="text-vinnero-muted italic">${emptyText}</div>`;
+        const max = arr[0][1] || 1;
+        return arr.map(([name, count]) => `
+          <div>
+            <div class="flex justify-between items-end mb-1 text-[11px] gap-2">
+              <span class="truncate pr-2 font-medium text-vinnero-charcoal capitalize">${escapeHtml(name)}</span>
+              <span class="font-bold text-vinnero-wine shrink-0">${count}</span>
+            </div>
+            <div class="w-full bg-vinnero-cream rounded-full h-1.5 overflow-hidden">
+              <div class="${barColor} h-1.5 rounded-full" style="width: ${Math.max(8, Math.round((count / max) * 100))}%"></div>
+            </div>
+          </div>
+        `).join('');
+      };
+
+      const renderPercentBars = (items, total, emptyText = 'Sem dados coletados neste período.') => {
+        if (!total || items.every(i => i.count === 0)) {
+          return `<div class="text-vinnero-muted italic">${emptyText}</div>`;
         }
-
-        const countOccurrences = (arr) => arr.reduce((acc, curr) => { acc[curr] = (acc[curr] || 0) + 1; return acc; }, {});
-        const renderList = (arr) => {
-          if (arr.length === 0) return '<div class="text-vinnero-muted italic">Sem dados coletados ainda.</div>';
-          const max = arr[0][1];
-          return arr.map(([name, count]) => `
+        return items.map(item => {
+          const pct = Math.round((item.count / total) * 100);
+          return `
             <div>
-              <div class="flex justify-between items-end mb-1 text-[11px]">
-                <span class="truncate pr-2 font-medium text-vinnero-charcoal capitalize">${name}</span>
-                <span class="font-bold text-vinnero-wine shrink-0">${count}</span>
+              <div class="flex justify-between items-end mb-1 text-[11px] gap-2">
+                <span class="truncate font-medium text-vinnero-charcoal">${escapeHtml(item.label)}</span>
+                <span class="font-bold text-vinnero-wine shrink-0">${pct}% <span class="text-vinnero-muted font-normal">(${item.count})</span></span>
               </div>
               <div class="w-full bg-vinnero-cream rounded-full h-1.5 overflow-hidden">
-                <div class="bg-vinnero-gold h-1.5 rounded-full" style="width: ${Math.max(8, Math.round((count / max) * 100))}%"></div>
+                <div class="${item.barClass || 'bg-vinnero-wine'} h-1.5 rounded-full" style="width: ${item.count > 0 ? Math.max(4, pct) : 0}%"></div>
               </div>
             </div>
-          `).join('');
-        };
+          `;
+        }).join('');
+      };
 
-        const sortedSearches = Object.entries(countOccurrences(searches)).sort((a,b) => b[1] - a[1]).slice(0, 10);
-        const sortedViews = Object.entries(countOccurrences(views)).sort((a,b) => b[1] - a[1]).slice(0, 10);
+      // Coleta agregada do período
+      const searches = [];
+      const views = [];
+      const pricedViews = [];
+      const outOfStockWines = [];
+      const categoryCounts = { red: 0, white: 0, rose: 0, sparkling: 0, dessert: 0 };
+      const priceFilterCounts = { '0-150': 0, '150-300': 0, '300-600': 0, '600+': 0 };
+      const langCounts = { pt: 0, en: 0, es: 0 };
+      const shiftCounts = { lunch: 0, dinner: 0, other: 0 };
+      const weekdayCounts = [0, 0, 0, 0, 0, 0, 0];
+      const sommelierEvents = [];
+      let sommelierCount = 0;
+      let whatsappCount = 0;
 
-        if(document.getElementById('analyticsTopSearches')) document.getElementById('analyticsTopSearches').innerHTML = renderList(sortedSearches);
-        if(document.getElementById('analyticsTopWines')) document.getElementById('analyticsTopWines').innerHTML = renderList(sortedViews);
-      } catch (e) {}
+      // Demanda reprimida com deduplicação entre busca_sem_resultado e busca(resultados===0)
+      const zeroSearchExplicit = [];
+      const zeroSearchFromBusca = [];
+
+      events.forEach(ev => {
+        const data = ev && ev.event_data && typeof ev.event_data === 'object' ? ev.event_data : {};
+        const evTime = ev && ev.created_at ? new Date(ev.created_at) : null;
+        const evMs = evTime && !isNaN(evTime.getTime()) ? evTime.getTime() : 0;
+
+        // Idioma em todos os eventos
+        const rawLang = typeof data.lang === 'string' ? data.lang.toLowerCase() : 'pt';
+        if (rawLang === 'en' || rawLang === 'es') langCounts[rawLang]++;
+        else langCounts.pt++;
+
+        // Turnos e dias da semana
+        if (evTime && !isNaN(evTime.getTime())) {
+          const h = evTime.getHours();
+          if (h >= 11 && h <= 16) shiftCounts.lunch++;
+          else if (h >= 17 || h <= 1) shiftCounts.dinner++;
+          else shiftCounts.other++;
+          weekdayCounts[evTime.getDay()]++;
+        }
+
+        if (ev.event_type === 'busca' && data.palavra_chave) {
+          const term = String(data.palavra_chave).trim().toLowerCase();
+          if (term) {
+            searches.push(term);
+            if (Number(data.resultados) === 0 && data.resultados !== undefined && data.resultados !== null && data.resultados !== '') {
+              zeroSearchFromBusca.push({ term, ms: evMs });
+            }
+          }
+        } else if (ev.event_type === 'busca_sem_resultado' && data.palavra_chave) {
+          const term = String(data.palavra_chave).trim().toLowerCase();
+          if (term) zeroSearchExplicit.push({ term, ms: evMs });
+        } else if (ev.event_type === 'visualizacao_vinho') {
+          if (data.wine_name) views.push(data.wine_name);
+          const p = Number(data.price || 0);
+          if (p > 0) pricedViews.push(p);
+          if (data.available === false && data.wine_name) outOfStockWines.push(data.wine_name);
+          const cat = typeof data.wine_category === 'string' ? data.wine_category.toLowerCase() : '';
+          if (categoryCounts[cat] !== undefined) categoryCounts[cat]++;
+        } else if (ev.event_type === 'filtro_preco' && data.faixa) {
+          if (priceFilterCounts[data.faixa] !== undefined) priceFilterCounts[data.faixa]++;
+        } else if (ev.event_type === 'pergunta_sommelier') {
+          sommelierCount++;
+          sommelierEvents.push(ev);
+        } else if (ev.event_type === 'clique_whatsapp') {
+          whatsappCount++;
+        }
+      });
+
+      // Deduplicar buscas sem resultado (evita contar 2x quando busca(resultados:0) + busca_sem_resultado disparam juntos)
+      const zeroSearchTerms = zeroSearchExplicit.map(x => x.term);
+      zeroSearchFromBusca.forEach(item => {
+        const hasPairedExplicit = zeroSearchExplicit.some(ex => ex.term === item.term && Math.abs(ex.ms - item.ms) <= 5000);
+        if (!hasPairedExplicit) zeroSearchTerms.push(item.term);
+      });
+
+      // 1. KPIs + Ticket Médio Visualizado
+      setTxt('metricTotalSearches', searches.length);
+      setTxt('metricTotalViews', views.length);
+      setTxt('metricTotalSommelier', sommelierCount);
+
+      if (pricedViews.length > 0) {
+        const avgPrice = pricedViews.reduce((a, b) => a + b, 0) / pricedViews.length;
+        setTxt('metricAvgTicket', `Ticket médio: R$ ${avgPrice.toFixed(2).replace('.', ',')}`);
+      } else {
+        setTxt('metricAvgTicket', 'Ticket médio: —');
+      }
+
+      const whatsappContainer = document.getElementById('metricWhatsappContainer');
+      const metricsGrid = document.getElementById('analyticsMetricsGrid');
+      if (whatsappContainer && metricsGrid) {
+        if (est.type === 'store') {
+          whatsappContainer.classList.remove('hidden');
+          setTxt('metricTotalWhatsapp', whatsappCount);
+          metricsGrid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3';
+        } else {
+          whatsappContainer.classList.add('hidden');
+          metricsGrid.className = 'grid grid-cols-3 gap-2 sm:gap-3';
+        }
+      }
+
+      // 2. Card 1 — Demanda Reprimida (Top 8)
+      const sortedZeroSearches = Object.entries(countOccurrences(zeroSearchTerms))
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8);
+      if (sortedZeroSearches.length === 0) {
+        setHtml('analyticsZeroSearches', '<div class="text-vinnero-muted italic">Nenhuma busca sem resultado neste período.</div>');
+      } else {
+        setHtml('analyticsZeroSearches', sortedZeroSearches.map(([term, count]) => `
+          <div class="flex items-center justify-between gap-2 bg-amber-50/70 border border-amber-200/70 rounded-lg px-2.5 py-1.5">
+            <span class="truncate font-medium text-vinnero-charcoal capitalize">${escapeHtml(term)}</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-vinnero-wine font-bold text-[10px] shrink-0">${count}x</span>
+          </div>
+        `).join(''));
+      }
+
+      // 2. Card 2 — Perda por Ruptura (Top 5)
+      const ruptureBadge = document.getElementById('analyticsRuptureTotalBadge');
+      if (outOfStockWines.length === 0) {
+        if (ruptureBadge) ruptureBadge.classList.add('hidden');
+        setHtml('analyticsOutOfStockClicks', '<div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium">Nenhum clique perdido em rótulos esgotados neste período.</div>');
+      } else {
+        if (ruptureBadge) {
+          ruptureBadge.innerText = `${outOfStockWines.length} ${outOfStockWines.length === 1 ? 'clique' : 'cliques'}`;
+          ruptureBadge.classList.remove('hidden');
+        }
+        const sortedOutOfStock = Object.entries(countOccurrences(outOfStockWines))
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5);
+        setHtml('analyticsOutOfStockClicks', sortedOutOfStock.map(([name, count]) => `
+          <div class="flex items-center justify-between gap-2 bg-rose-50/70 border border-rose-200/70 rounded-lg px-2.5 py-1.5">
+            <span class="truncate font-medium text-vinnero-charcoal">${escapeHtml(name)}</span>
+            <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-[10px] shrink-0">${count} ${count === 1 ? 'clique' : 'cliques'}</span>
+          </div>
+        `).join(''));
+      }
+
+      // 3. Card 3 — Interesse por Tipo de Vinho
+      const totalCatViews = Object.values(categoryCounts).reduce((a, b) => a + b, 0);
+      const catItems = [
+        { label: 'Tinto', count: categoryCounts.red, barClass: 'bg-vinnero-wine' },
+        { label: 'Branco', count: categoryCounts.white, barClass: 'bg-vinnero-gold' },
+        { label: 'Rosé', count: categoryCounts.rose, barClass: 'bg-rose-400' },
+        { label: 'Espumante', count: categoryCounts.sparkling, barClass: 'bg-amber-400' },
+        { label: 'Sobremesa', count: categoryCounts.dessert, barClass: 'bg-vinnero-wineDark' }
+      ].sort((a, b) => b.count - a.count);
+      setHtml('analyticsCategoryBreakdown', renderPercentBars(catItems, totalCatViews, 'Nenhuma ficha visualizada neste período.'));
+
+      // 3. Card 4 — Faixas de Preço Mais Buscadas
+      const totalPriceFilters = Object.values(priceFilterCounts).reduce((a, b) => a + b, 0);
+      const priceItems = [
+        { label: 'Até R$ 150', count: priceFilterCounts['0-150'], barClass: 'bg-vinnero-gold' },
+        { label: 'R$ 150 – R$ 300', count: priceFilterCounts['150-300'], barClass: 'bg-vinnero-wine' },
+        { label: 'R$ 300 – R$ 600', count: priceFilterCounts['300-600'], barClass: 'bg-vinnero-gold' },
+        { label: 'Acima de R$ 600', count: priceFilterCounts['600+'], barClass: 'bg-vinnero-wineDark' }
+      ];
+      setHtml('analyticsPriceRanges', renderPercentBars(priceItems, totalPriceFilters, 'Nenhum filtro de preço utilizado neste período.'));
+
+      // 4. Card 5 — Idiomas dos Clientes (PT / EN / ES)
+      const totalLangEvents = langCounts.pt + langCounts.en + langCounts.es;
+      const langItems = [
+        { label: 'Português (PT)', count: langCounts.pt, barClass: 'bg-vinnero-wine' },
+        { label: 'English (EN)', count: langCounts.en, barClass: 'bg-vinnero-gold' },
+        { label: 'Español (ES)', count: langCounts.es, barClass: 'bg-vinnero-wineDark' }
+      ];
+      setHtml('analyticsLanguages', renderPercentBars(langItems, totalLangEvents, 'Sem interações registradas neste período.'));
+
+      // 4. Card 6 — Turnos de Pico + Dia da Semana mais movimentado
+      const totalShifts = shiftCounts.lunch + shiftCounts.dinner + shiftCounts.other;
+      const shiftItems = [
+        { label: 'Almoço (11h – 16h59)', count: shiftCounts.lunch, barClass: 'bg-vinnero-gold' },
+        { label: 'Jantar (17h – 01h59)', count: shiftCounts.dinner, barClass: 'bg-vinnero-wine' },
+        { label: 'Outros Horários', count: shiftCounts.other, barClass: 'bg-stone-400' }
+      ];
+      setHtml('analyticsPeakShifts', renderPercentBars(shiftItems, totalShifts, 'Sem horários registrados neste período.'));
+
+      const dayNamesPt = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+      const maxDayCount = Math.max(...weekdayCounts);
+      const peakDayIdx = maxDayCount > 0 ? weekdayCounts.indexOf(maxDayCount) : -1;
+      setTxt('analyticsPeakDayBadge', peakDayIdx >= 0 ? `Dia de pico: ${dayNamesPt[peakDayIdx]}` : 'Dia de pico: —');
+
+      // 5. Rankings Clássicos (Top 10)
+      const sortedSearches = Object.entries(countOccurrences(searches)).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      const sortedViews = Object.entries(countOccurrences(views)).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      setHtml('analyticsTopSearches', renderRankBars(sortedSearches, 'bg-vinnero-gold'));
+      setHtml('analyticsTopWines', renderRankBars(sortedViews, 'bg-vinnero-wine'));
+
+      // 6. Últimas 10 Perguntas ao Sommelier Virtual
+      const recentSommelier = sommelierEvents.slice(0, 10);
+      if (recentSommelier.length === 0) {
+        setHtml('analyticsSommelierFeed', '<div class="text-vinnero-muted italic">Nenhuma pergunta enviada ao Sommelier Virtual neste período.</div>');
+      } else {
+        setHtml('analyticsSommelierFeed', recentSommelier.map(ev => {
+          const d = ev.event_data || {};
+          const msg = d.mensagem_cliente || 'Consulta sem texto';
+          const rec = d.vinho_recomendado_nome || 'Recomendação da carta';
+          const dt = formatShortDateTime(ev.created_at);
+          return `
+            <div class="p-2.5 rounded-lg bg-vinnero-cream/70 border border-vinnero-gold/25 space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <p class="font-medium text-vinnero-charcoal break-words">"${escapeHtml(msg)}"</p>
+                <span class="text-[10px] text-vinnero-muted shrink-0">${dt}</span>
+              </div>
+              <p class="text-[10px] text-vinnero-wine font-semibold truncate">🍷 Recomendado: ${escapeHtml(rec)}</p>
+            </div>
+          `;
+        }).join(''));
+      }
+    }
+
+    window.exportAnalyticsCsv = function() {
+      const events = getFilteredAnalyticsEvents();
+      if (!events || events.length === 0) {
+        showToast('Não há eventos neste período para exportar.');
+        return;
+      }
+
+      const csvEscape = (val) => {
+        const str = String(val === undefined || val === null ? '' : val).replace(/\r?\n/g, ' ');
+        return (str.includes(';') || str.includes('"')) ? `"${str.replace(/"/g, '""')}"` : str;
+      };
+
+      const formatFullDate = (iso) => {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const yyyy = d.getFullYear();
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mi = String(d.getMinutes()).padStart(2, '0');
+        return `${dd}/${mm}/${yyyy} ${hh}:${mi}`;
+      };
+
+      const formatDetails = (ev) => {
+        const d = ev.event_data || {};
+        switch (ev.event_type) {
+          case 'busca':
+            return `Termo: ${d.palavra_chave || ''}${d.resultados !== undefined ? ` (${d.resultados} resultados)` : ''}`;
+          case 'busca_sem_resultado':
+            return `Termo sem resultado: ${d.palavra_chave || ''}`;
+          case 'visualizacao_vinho': {
+            const parts = [d.wine_name || ''];
+            if (d.price) parts.push(`R$ ${Number(d.price).toFixed(2).replace('.', ',')}`);
+            if (d.available === false) parts.push('Em Falta');
+            return parts.filter(Boolean).join(' | ');
+          }
+          case 'filtro_preco':
+            return `Faixa: ${d.faixa || ''}`;
+          case 'pergunta_sommelier':
+            return `Pergunta: ${d.mensagem_cliente || ''} | Recomendado: ${d.vinho_recomendado_nome || ''}`;
+          case 'clique_whatsapp':
+            return `Vinho: ${d.wine_name || ''}`;
+          default:
+            return JSON.stringify(d);
+        }
+      };
+
+      const lines = ['Data/Hora;Tipo de Evento;Idioma;Detalhes'];
+      events.forEach(ev => {
+        const lang = (ev.event_data && ev.event_data.lang) ? String(ev.event_data.lang).toUpperCase() : 'PT';
+        lines.push([
+          csvEscape(formatFullDate(ev.created_at)),
+          csvEscape(ev.event_type || ''),
+          csvEscape(lang),
+          csvEscape(formatDetails(ev))
+        ].join(';'));
+      });
+
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.style.display = 'none';
+      a.href = url;
+      a.download = `analytics_vinnero_${operatingEstId}_${analyticsPeriodFilter}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      URL.revokeObjectURL(url);
+      a.remove();
+      showToast('CSV de Analytics exportado com sucesso!');
     };
 
     /* ==================== CATÁLOGO GLOBAL VINNERO ==================== */
@@ -1976,8 +2408,26 @@
       wineSearchQuery = q.toLowerCase(); 
       renderWineGrid();
       clearTimeout(window.analyticsSearchTimer);
-      if (wineSearchQuery.length > 2) {
-        window.analyticsSearchTimer = setTimeout(() => { trackAnalyticsEvent('busca', { palavra_chave: wineSearchQuery }); }, 1500);
+      const term = wineSearchQuery.trim();
+      if (term.length > 2) {
+        window.analyticsSearchTimer = setTimeout(() => {
+          const est = establishments.find(e => e.id === currentEstId) || establishments[0];
+          const resultsCount = ((est && est.wines) || []).filter(w => {
+            const translatedCountry = getWineField(w, 'country').toLowerCase();
+            return (
+              (w.name || '').toLowerCase().includes(term) ||
+              (w.producer || '').toLowerCase().includes(term) ||
+              (w.terroir || '').toLowerCase().includes(term) ||
+              (w.country || '').toLowerCase().includes(term) ||
+              translatedCountry.includes(term) ||
+              (w.grapes || '').toLowerCase().includes(term)
+            );
+          }).length;
+          trackAnalyticsEvent('busca', { palavra_chave: term, resultados: resultsCount });
+          if (resultsCount === 0) {
+            trackAnalyticsEvent('busca_sem_resultado', { palavra_chave: term });
+          }
+        }, 1500);
       }
     };
 
@@ -2286,7 +2736,13 @@
       if (!isRefresh) {
         navigateTo('detail');
         renderWineryGoogleMap(wine);
-        trackAnalyticsEvent('visualizacao_vinho', { wine_id: wine.id, wine_name: wine.name, wine_category: wine.category });
+        trackAnalyticsEvent('visualizacao_vinho', {
+          wine_id: wine.id,
+          wine_name: wine.name,
+          wine_category: wine.category,
+          price: Number(wine.price || 0),
+          available: est.type === 'restaurant' ? (wine.available !== false) : (wine.stock > 0 && wine.available !== false)
+        });
       }
       if (currentLang !== 'pt' && wineNeedsI18n(wine)) {
         translateSingleWineAndSave(est.id, wine.id);
