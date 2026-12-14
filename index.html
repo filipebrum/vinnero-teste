@@ -233,100 +233,130 @@
 
     <!-- ==================== TELA 2: CARTA DE VINHOS DO LOCAL ==================== -->
     <section id="viewCatalog" class="space-y-6 hidden w-full max-w-full">
-      <div class="bg-white rounded-3xl p-6 border border-vinnero-gold/30 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6 w-full max-w-full">
-        <div class="flex items-center gap-4">
-          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-vinnero-cream p-2 border border-vinnero-gold/40 flex items-center justify-center shrink-0 shadow-inner overflow-hidden">
-            <img id="catEstLogo" src="" alt="Logo" class="w-full h-full object-contain">
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span id="catEstTypeBadge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-vinnero-wine/10 text-vinnero-wine">Restaurante</span>
-              <span id="catEstStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Aberto Agora</span>
+      <div class="bg-white rounded-3xl border border-vinnero-gold/30 shadow-sm overflow-hidden w-full max-w-full">
+        <div id="catEstCoverBox" class="hidden relative w-full h-32 sm:h-44 overflow-hidden">
+          <img id="catEstCoverImg" src="" alt="Capa" class="w-full h-32 sm:h-44 object-cover rounded-t-3xl">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent pointer-events-none"></div>
+        </div>
+        <div class="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 w-full max-w-full">
+          <div class="flex items-center gap-4 min-w-0">
+            <div id="catEstLogoWrap" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-vinnero-cream p-2 border border-vinnero-gold/40 flex items-center justify-center shrink-0 shadow-inner overflow-hidden">
+              <img id="catEstLogo" src="" alt="Logo" class="w-full h-full object-contain">
             </div>
-            <h1 id="catEstName" class="font-cinzel text-xl sm:text-2xl font-bold text-vinnero-wine mt-1">diVino Restaurante</h1>
-            <p id="catEstCity" class="text-xs text-vinnero-muted">Nova Lima, MG</p>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="catEstTypeBadge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-vinnero-wine/10 text-vinnero-wine">Restaurante</span>
+                <span id="catEstStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Aberto Agora</span>
+              </div>
+              <h1 id="catEstName" class="font-cinzel text-xl sm:text-2xl font-bold text-vinnero-wine mt-1 truncate">diVino Restaurante</h1>
+              <p id="catEstCity" class="text-xs text-vinnero-muted truncate">Nova Lima, MG</p>
+            </div>
           </div>
-        </div>
 
-        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
-          <button id="btnChangeVenue" onclick="navigateTo('hub')" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl border border-vinnero-wine/30 text-vinnero-wine text-xs font-semibold hover:bg-vinnero-wine/5 transition">
-            ← Trocar Local
-          </button>
-          <button onclick="openSommelierModal()" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl bg-vinnero-gold text-vinnero-wineDark text-xs font-bold hover:bg-vinnero-goldLight transition shadow flex items-center justify-center gap-2">
-            <svg class="w-4 h-4 text-vinnero-wineDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-            </svg>
-            <span id="txtBtnSommelier">Sommelier Virtual</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="catClosedNotice" class="hidden bg-amber-50 border border-amber-200 rounded-3xl p-5 text-amber-900 text-xs sm:text-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div class="flex items-start gap-3">
-          <svg class="w-5 h-5 text-amber-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <div>
-            <p id="catClosedNoticeTitle" class="font-bold">Salão Fechado no Momento</p>
-            <p id="catClosedNoticeText" class="text-amber-800 text-xs mt-0.5">Consulte abaixo os rótulos e safras para sua próxima visita.</p>
-          </div>
-        </div>
-        <div id="catClosedHoursBox" class="text-xs bg-amber-100/70 px-3 py-1.5 rounded-xl text-amber-900 font-medium">
-          Almoço: 11:30 às 15:30 | Jantar: 19:00 às 23:30
-        </div>
-      </div>
-
-      <div class="space-y-3 w-full max-w-full">
-        <!-- BARRA DE BUSCA E BOTÃO DE MODO DE VISUALIZAÇÃO (LISTA / CARDS) -->
-        <div class="flex flex-col sm:flex-row items-center gap-2 w-full max-w-full">
-          <div class="relative w-full flex-1">
-            <input type="text" id="wineSearchInput" oninput="handleWineSearch(this.value)" placeholder="Buscar por uva, rótulo, produtor ou país..." class="w-full bg-white border border-vinnero-gold/30 rounded-2xl py-3 pl-11 pr-4 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30 shadow-sm">
-            <svg class="w-4 h-4 text-vinnero-muted absolute left-4 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
-          </div>
-          <div class="flex items-center bg-white border border-vinnero-gold/30 rounded-2xl p-1 shrink-0 shadow-sm">
-            <button onclick="setCatalogViewMode('cards')" id="viewModeCardsBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-vinnero-wine text-white transition flex items-center gap-1.5" title="Modo Cards (Padrão)">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-              <span id="txtViewModeCards">Cards</span>
+          <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+            <button id="btnChangeVenue" onclick="navigateTo('hub')" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl border border-vinnero-wine/30 text-vinnero-wine text-xs font-semibold hover:bg-vinnero-wine/5 transition whitespace-nowrap">
+              ← Trocar Local
             </button>
-            <button onclick="setCatalogViewMode('list')" id="viewModeListBtn" class="px-3 py-2 rounded-xl text-xs font-medium text-vinnero-muted hover:text-vinnero-wine transition flex items-center gap-1.5" title="Modo Lista (Compacto)">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-              <span id="txtViewModeList">Lista</span>
+            <a id="btnEstWebsite" href="#" target="_blank" rel="noopener noreferrer" onclick="trackAnalyticsEvent('clique_site_oficial')" class="hidden px-3.5 py-2.5 rounded-xl border border-vinnero-gold/40 text-vinnero-wine text-xs font-semibold hover:bg-vinnero-gold/10 transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <svg class="w-3.5 h-3.5 text-vinnero-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+              <span id="txtBtnOfficialSite">Site Oficial</span>
+            </a>
+            <a id="btnEstReservation" href="#" target="_blank" rel="noopener noreferrer" onclick="trackAnalyticsEvent('clique_reserva')" class="hidden px-3.5 py-2.5 rounded-xl border border-vinnero-gold bg-vinnero-gold/15 text-vinnero-wineDark text-xs font-bold hover:bg-vinnero-gold/25 transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <svg class="w-3.5 h-3.5 text-vinnero-wineDark shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span id="txtBtnReserveTable">Reservar Mesa</span>
+            </a>
+            <button onclick="openSommelierModal()" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl bg-vinnero-gold text-vinnero-wineDark text-xs font-bold hover:bg-vinnero-goldLight transition shadow flex items-center justify-center gap-2 whitespace-nowrap">
+              <svg class="w-4 h-4 text-vinnero-wineDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+              <span id="txtBtnSommelier">Sommelier Virtual</span>
             </button>
           </div>
         </div>
+      </div>
 
-        <!-- FILTRO POR FAIXA DE PREÇO E ORDENAÇÃO -->
-        <div class="flex items-center gap-2 w-full max-w-full">
-          <select id="winePriceFilterSelect" onchange="handlePriceFilterChange(this.value)" class="flex-1 min-w-0 bg-white border border-vinnero-gold/30 rounded-xl px-3 py-2 text-xs font-medium text-vinnero-wine shadow-sm focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30">
-            <option value="all">Todos os valores</option>
-            <option value="0-150">Até R$ 150</option>
-            <option value="150-300">R$ 150 – R$ 300</option>
-            <option value="300-600">R$ 300 – R$ 600</option>
-            <option value="600+">Acima de R$ 600</option>
-          </select>
-          <select id="wineSortSelect" onchange="handleSortOrderChange(this.value)" class="flex-1 min-w-0 bg-white border border-vinnero-gold/30 rounded-xl px-3 py-2 text-xs font-medium text-vinnero-wine shadow-sm focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30">
-            <option value="default">Padrão da Casa</option>
-            <option value="price_asc">Menor preço</option>
-            <option value="price_desc">Maior preço</option>
-          </select>
+      <!-- BARRA DE ABAS CONDICIONAL (CARTA DE VINHOS | SOBRE A CASA / SOBRE A LOJA) -->
+      <div id="catalogTabsBar" class="hidden flex items-center gap-2 bg-white border border-vinnero-gold/30 rounded-2xl p-1.5 shadow-sm w-full sm:w-fit">
+        <button id="catTabBtn_wines" onclick="setCatalogTab('wines')" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-bold bg-vinnero-wine text-white shadow-sm transition whitespace-nowrap">
+          Carta de Vinhos
+        </button>
+        <button id="catTabBtn_about" onclick="setCatalogTab('about')" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-semibold text-vinnero-muted hover:text-vinnero-wine transition whitespace-nowrap">
+          Sobre a Casa
+        </button>
+      </div>
+
+      <!-- ABA 1: CARTA DE VINHOS -->
+      <div id="catalogWinesSection" class="space-y-6 w-full max-w-full">
+        <div id="catClosedNotice" class="hidden bg-amber-50 border border-amber-200 rounded-3xl p-5 text-amber-900 text-xs sm:text-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-amber-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div>
+              <p id="catClosedNoticeTitle" class="font-bold">Salão Fechado no Momento</p>
+              <p id="catClosedNoticeText" class="text-amber-800 text-xs mt-0.5">Consulte abaixo os rótulos e safras para sua próxima visita.</p>
+            </div>
+          </div>
+          <div id="catClosedHoursBox" class="text-xs bg-amber-100/70 px-3 py-1.5 rounded-xl text-amber-900 font-medium">
+            Almoço: 11:30 às 15:30 | Jantar: 19:00 às 23:30
+          </div>
         </div>
 
-        <!-- CONTAINER DE FILTROS (GAVETA PARA TODOS: RESTAURANTES E LOJAS) -->
-        <div id="dynamicFiltersContainer" class="flex flex-col gap-2 w-full max-w-full">
-          <!-- Nível 1: Países -->
-          <div id="filterRowLevel1" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 w-full max-w-full touch-pan-x overscroll-x-contain"></div>
-          <!-- Nível 2: Regiões -->
-          <div id="filterRowLevel2" class="hidden items-center gap-2 overflow-x-auto no-scrollbar pb-1 w-full max-w-full touch-pan-x overscroll-x-contain"></div>
-          <!-- Nível 3: Tipos de Vinho -->
-          <div id="filterRowLevel3" class="hidden items-center gap-2 overflow-x-auto no-scrollbar pb-1 w-full max-w-full touch-pan-x overscroll-x-contain"></div>
+        <div class="space-y-3 w-full max-w-full">
+          <!-- BARRA DE BUSCA E BOTÃO DE MODO DE VISUALIZAÇÃO (LISTA / CARDS) -->
+          <div class="flex flex-col sm:flex-row items-center gap-2 w-full max-w-full">
+            <div class="relative w-full flex-1">
+              <input type="text" id="wineSearchInput" oninput="handleWineSearch(this.value)" placeholder="Buscar por uva, rótulo, produtor ou país..." class="w-full bg-white border border-vinnero-gold/30 rounded-2xl py-3 pl-11 pr-4 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30 shadow-sm">
+              <svg class="w-4 h-4 text-vinnero-muted absolute left-4 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+            <div class="flex items-center bg-white border border-vinnero-gold/30 rounded-2xl p-1 shrink-0 shadow-sm">
+              <button onclick="setCatalogViewMode('cards')" id="viewModeCardsBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-vinnero-wine text-white transition flex items-center gap-1.5" title="Modo Cards (Padrão)">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                <span id="txtViewModeCards">Cards</span>
+              </button>
+              <button onclick="setCatalogViewMode('list')" id="viewModeListBtn" class="px-3 py-2 rounded-xl text-xs font-medium text-vinnero-muted hover:text-vinnero-wine transition flex items-center gap-1.5" title="Modo Lista (Compacto)">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span id="txtViewModeList">Lista</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- FILTRO POR FAIXA DE PREÇO E ORDENAÇÃO -->
+          <div class="flex items-center gap-2 w-full max-w-full">
+            <select id="winePriceFilterSelect" onchange="handlePriceFilterChange(this.value)" class="flex-1 min-w-0 bg-white border border-vinnero-gold/30 rounded-xl px-3 py-2 text-xs font-medium text-vinnero-wine shadow-sm focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30">
+              <option value="all">Todos os valores</option>
+              <option value="0-150">Até R$ 150</option>
+              <option value="150-300">R$ 150 – R$ 300</option>
+              <option value="300-600">R$ 300 – R$ 600</option>
+              <option value="600+">Acima de R$ 600</option>
+            </select>
+            <select id="wineSortSelect" onchange="handleSortOrderChange(this.value)" class="flex-1 min-w-0 bg-white border border-vinnero-gold/30 rounded-xl px-3 py-2 text-xs font-medium text-vinnero-wine shadow-sm focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30">
+              <option value="default">Padrão da Casa</option>
+              <option value="price_asc">Menor preço</option>
+              <option value="price_desc">Maior preço</option>
+            </select>
+          </div>
+
+          <!-- CONTAINER DE FILTROS (GAVETA PARA TODOS: RESTAURANTES E LOJAS) -->
+          <div id="dynamicFiltersContainer" class="flex flex-col gap-2 w-full max-w-full">
+            <!-- Nível 1: Países -->
+            <div id="filterRowLevel1" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 w-full max-w-full touch-pan-x overscroll-x-contain"></div>
+            <!-- Nível 2: Regiões -->
+            <div id="filterRowLevel2" class="hidden items-center gap-2 overflow-x-auto no-scrollbar pb-1 w-full max-w-full touch-pan-x overscroll-x-contain"></div>
+            <!-- Nível 3: Tipos de Vinho -->
+            <div id="filterRowLevel3" class="hidden items-center gap-2 overflow-x-auto no-scrollbar pb-1 w-full max-w-full touch-pan-x overscroll-x-contain"></div>
+          </div>
+        </div>
+
+        <div id="winesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-full">
+          <!-- Renderizado dinamicamente -->
         </div>
       </div>
 
-      <div id="winesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-full">
-        <!-- Renderizado dinamicamente -->
-      </div>
+      <!-- ABA 2: SOBRE A CASA / SOBRE A LOJA -->
+      <div id="catalogAboutSection" class="hidden space-y-6 w-full max-w-full"></div>
     </section>
 
     <!-- ==================== TELA 3: FICHA TÉCNICA DETALHADA ==================== -->
@@ -505,6 +535,7 @@
         <button onclick="setOpTab('wines')" id="opTab_wines" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-vinnero-wine text-white transition whitespace-nowrap">Rótulos & Disponibilidade</button>
         <button onclick="setOpTab('hours')" id="opTab_hours" class="px-3 py-1.5 rounded-lg text-xs font-medium text-vinnero-muted hover:text-vinnero-wine transition whitespace-nowrap">Horários Semanais</button>
         <button onclick="setOpTab('venue')" id="opTab_venue" class="px-3 py-1.5 rounded-lg text-xs font-medium text-vinnero-muted hover:text-vinnero-wine transition whitespace-nowrap">Dados do Estabelecimento</button>
+        <button onclick="setOpTab('profile')" id="opTab_profile" class="px-3 py-1.5 rounded-lg text-xs font-medium text-vinnero-muted hover:text-vinnero-wine transition whitespace-nowrap">Perfil & Guia</button>
         <button onclick="setOpTab('analytics')" id="opTab_analytics" class="px-3 py-1.5 rounded-lg text-xs font-medium text-vinnero-muted hover:text-vinnero-wine transition whitespace-nowrap">Analytics & BI</button>
       </div>
 
@@ -572,6 +603,86 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div id="opContent_profile" class="space-y-4 text-xs hidden w-full max-w-full">
+        <!-- FOTO DE CAPA -->
+        <div class="p-3.5 rounded-2xl bg-white border border-vinnero-gold/30 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="block font-bold text-vinnero-wine">Foto de Capa do Estabelecimento (Opcional)</span>
+              <span class="block text-[10px] text-vinnero-muted">Banner horizontal exibido no topo do perfil (otimizado automaticamente)</span>
+            </div>
+            <button id="btnOpRemoveCover" type="button" onclick="removeOperatingCoverImage()" class="hidden px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 text-[10px] font-bold hover:bg-rose-50 transition shrink-0">
+              Remover Capa
+            </button>
+          </div>
+          <div id="opCoverPreviewWrap" class="hidden w-full h-28 rounded-xl overflow-hidden border border-vinnero-gold/30 bg-vinnero-cream">
+            <img id="opCoverPreviewImg" src="" alt="Preview da Capa" class="w-full h-full object-cover">
+          </div>
+          <input type="file" id="opCoverImageInput" accept="image/*" onchange="handleOperatingCoverUpload(this)" class="w-full text-xs text-vinnero-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:bg-vinnero-wine file:text-white">
+          <input type="hidden" id="opCoverImageValue" value="">
+        </div>
+
+        <!-- LINKS EXTERNOS NO CABEÇALHO -->
+        <div class="p-3.5 rounded-2xl bg-white border border-vinnero-gold/30 space-y-3">
+          <span class="block font-bold text-vinnero-wine uppercase tracking-wider text-[11px]">Links Externos no Cabeçalho</span>
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" id="opShowWebsite" class="w-4 h-4 rounded border-vinnero-gold/50 text-vinnero-wine focus:ring-vinnero-wine/30">
+              <span class="font-semibold text-vinnero-charcoal">Exibir botão "Site Oficial"</span>
+            </label>
+            <input type="url" id="opWebsiteUrl" placeholder="https://www.seurestaurante.com.br" class="w-full bg-vinnero-cream/60 border border-vinnero-gold/30 rounded-xl p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30">
+          </div>
+          <div class="space-y-2 pt-1 border-t border-vinnero-gold/15">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" id="opShowReservation" class="w-4 h-4 rounded border-vinnero-gold/50 text-vinnero-wine focus:ring-vinnero-wine/30">
+              <span class="font-semibold text-vinnero-charcoal">Exibir botão "Reservar Mesa"</span>
+            </label>
+            <input type="url" id="opReservationUrl" placeholder="https://widget.getinapp.com.br/... ou link de reservas" class="w-full bg-vinnero-cream/60 border border-vinnero-gold/30 rounded-xl p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30">
+          </div>
+        </div>
+
+        <!-- ABA SOBRE A CASA / SOBRE A LOJA -->
+        <div class="p-3.5 rounded-2xl bg-vinnero-gold/10 border border-vinnero-gold/40">
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="opShowAboutTab" class="w-4 h-4 rounded border-vinnero-gold/50 text-vinnero-wine focus:ring-vinnero-wine/30">
+            <div>
+              <span class="block font-bold text-vinnero-wine">Ativar aba "Sobre a Casa / Sobre a Loja" no perfil</span>
+              <span class="block text-[10px] text-vinnero-muted">Quando desativada, o cliente vê apenas a Carta de Vinhos sem abas extras.</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block font-bold text-vinnero-wine mb-1">Endereço Completo (para Google Maps)</label>
+            <input type="text" id="opVenueAddress" placeholder="Ex: Alameda Oscar Niemeyer, 1033 - Vila da Serra, Nova Lima - MG" class="w-full bg-white border border-vinnero-gold/30 rounded-xl p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30">
+          </div>
+
+          <div>
+            <label class="block font-bold text-vinnero-wine mb-1">História & Conceito do Estabelecimento</label>
+            <textarea id="opVenueStory" rows="4" placeholder="Conte a história da casa, proposta gastronômica, curadoria de vinhos e diferenciais..." class="w-full bg-white border border-vinnero-gold/30 rounded-xl p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30"></textarea>
+          </div>
+        </div>
+
+        <!-- CHECKLIST INTELIGENTE (4 BLOCOS) -->
+        <div class="space-y-2.5">
+          <div>
+            <span class="block font-bold text-vinnero-wine">Diferenciais & Comodidades (Checklist do Guia)</span>
+            <span class="block text-[10px] text-vinnero-muted">Marque o que o estabelecimento oferece. Tradução automática em PT / EN / ES.</span>
+          </div>
+          <div id="opAmenitiesChecklist" class="space-y-3"></div>
+
+          <div id="opCorkageFeeBox" class="hidden p-3 rounded-xl bg-white border border-vinnero-gold/40 space-y-1">
+            <label class="block font-bold text-vinnero-wine">Detalhes da Política de Rolha (Opcional)</label>
+            <input type="text" id="opCorkageFee" placeholder="Ex: R$ 80,00 por garrafa | Isenta às terças" class="w-full bg-vinnero-cream/60 border border-vinnero-gold/30 rounded-xl p-2 text-xs focus:outline-none focus:ring-2 focus:ring-vinnero-wine/30">
+          </div>
+        </div>
+
+        <button id="btnSaveOperatingProfile" onclick="saveOperatingProfile()" class="w-full py-3 rounded-xl bg-vinnero-wine text-white text-xs font-bold hover:bg-vinnero-wineDark transition shadow-md">
+          Salvar Perfil & Traduzir (EN/ES)
+        </button>
       </div>
 
       <div id="opContent_analytics" class="space-y-4 text-xs hidden w-full max-w-full overflow-x-hidden">
@@ -1177,6 +1288,7 @@
     };
     let priceRangeFilter = 'all';
     let wineSortOrder = 'default';
+    let currentCatalogTab = 'wines';
 
     let wineSearchQuery = '';
 
@@ -1752,6 +1864,12 @@
             return `Pergunta: ${d.mensagem_cliente || ''} | Recomendado: ${d.vinho_recomendado_nome || ''}`;
           case 'clique_whatsapp':
             return `Vinho: ${d.wine_name || ''}`;
+          case 'clique_site_oficial':
+            return 'Acesso ao Site Oficial';
+          case 'clique_reserva':
+            return 'Clique em Reservar Mesa';
+          case 'visualizacao_sobre_casa':
+            return 'Abertura da aba Sobre a Casa / Loja';
           default:
             return JSON.stringify(d);
         }
@@ -2031,6 +2149,36 @@
       }
     }
 
+    const AMENITIES_CATALOG = [
+      {
+        blockId: 'wine_exp',
+        titleKey: 'amenityBlock_wine_exp',
+        items: ['sommelier', 'by_the_glass', 'corkage', 'climate_cellar', 'decanter_service', 'tasting_flights']
+      },
+      {
+        blockId: 'house_comfort',
+        titleKey: 'amenityBlock_house_comfort',
+        items: ['reservations', 'pet_friendly', 'parking_valet', 'outdoor_area', 'accessibility', 'wifi', 'private_room']
+      },
+      {
+        blockId: 'store_services',
+        titleKey: 'amenityBlock_store_services',
+        items: ['takeaway', 'delivery', 'in_store_tasting', 'gift_wrapping']
+      },
+      {
+        blockId: 'payments',
+        titleKey: 'amenityBlock_payments',
+        items: ['pay_credit', 'pay_debit', 'pay_pix', 'pay_voucher']
+      }
+    ];
+
+    function normalizeExternalUrl(rawUrl) {
+      const clean = String(rawUrl || '').trim();
+      if (!clean) return '';
+      if (/^https?:\/\//i.test(clean)) return clean;
+      return 'https://' + clean;
+    }
+
     const I18N_FULL = {
       pt: {
         headerSubtitle: 'Carta Digital de Vinhos',
@@ -2078,7 +2226,38 @@
         pwaGuideClose: 'Entendi',
         priceAll: 'Todos os valores', price0to150: 'Até R$ 150', price150to300: 'R$ 150 – R$ 300', price300to600: 'R$ 300 – R$ 600', price600plus: 'Acima de R$ 600',
         sortDefault: 'Padrão da Casa', sortPriceAsc: 'Menor preço', sortPriceDesc: 'Maior preço',
-        houseSuggestion: '★ Sugestão da Casa'
+        houseSuggestion: '★ Sugestão da Casa',
+        tabWineList: 'Carta de Vinhos', tabAboutRestaurant: 'Sobre a Casa', tabAboutStore: 'Sobre a Loja',
+        btnOfficialSite: 'Site Oficial', btnReserveTable: 'Reservar Mesa', btnOpenMaps: 'Ver no Google Maps',
+        aboutStoryTitle: 'Nossa História & Conceito', aboutAmenitiesTitle: 'Diferenciais & Comodidades',
+        aboutScheduleTitle: 'Horários de Funcionamento', aboutLocationTitle: 'Localização',
+        corkagePolicyLabel: 'Política de Rolha:', dayClosed: 'Fechado',
+        day_1: 'Segunda-feira', day_2: 'Terça-feira', day_3: 'Quarta-feira', day_4: 'Quinta-feira', day_5: 'Sexta-feira', day_6: 'Sábado', day_7: 'Domingo',
+        amenityBlock_wine_exp: 'Experiência com Vinho',
+        amenityBlock_house_comfort: 'Comodidades & Estrutura',
+        amenityBlock_store_services: 'Serviços de Loja & Delivery',
+        amenityBlock_payments: 'Formas de Pagamento',
+        amenity_sommelier: 'Sommelier na Casa',
+        amenity_by_the_glass: 'Vinho em Taça',
+        amenity_corkage: 'Política de Rolha',
+        amenity_climate_cellar: 'Adega Climatizada',
+        amenity_decanter_service: 'Serviço de Decantação & Cristal',
+        amenity_tasting_flights: 'Degustações / Flights',
+        amenity_reservations: 'Aceita Reservas Online',
+        amenity_pet_friendly: 'Pet Friendly',
+        amenity_parking_valet: 'Estacionamento / Valet',
+        amenity_outdoor_area: 'Área Externa / Varanda',
+        amenity_accessibility: 'Acessibilidade (PCD)',
+        amenity_wifi: 'Wi-Fi Gratuito',
+        amenity_private_room: 'Sala Privativa / Eventos',
+        amenity_takeaway: 'Venda para Viagem / Retirada',
+        amenity_delivery: 'Faz Delivery',
+        amenity_in_store_tasting: 'Degustação na Loja',
+        amenity_gift_wrapping: 'Embalagens para Presente',
+        amenity_pay_credit: 'Cartão de Crédito',
+        amenity_pay_debit: 'Cartão de Débito',
+        amenity_pay_pix: 'Pix',
+        amenity_pay_voucher: 'Vale-Refeição / Alimentação'
       },
       en: {
         headerSubtitle: 'Digital Wine List',
@@ -2126,7 +2305,38 @@
         pwaGuideClose: 'Got it',
         priceAll: 'All prices', price0to150: 'Up to R$ 150', price150to300: 'R$ 150 – R$ 300', price300to600: 'R$ 300 – R$ 600', price600plus: 'Above R$ 600',
         sortDefault: 'House Order', sortPriceAsc: 'Lowest price', sortPriceDesc: 'Highest price',
-        houseSuggestion: '★ House Selection'
+        houseSuggestion: '★ House Selection',
+        tabWineList: 'Wine List', tabAboutRestaurant: 'About the Venue', tabAboutStore: 'About the Store',
+        btnOfficialSite: 'Official Website', btnReserveTable: 'Book a Table', btnOpenMaps: 'View on Google Maps',
+        aboutStoryTitle: 'Our Story & Concept', aboutAmenitiesTitle: 'Features & Amenities',
+        aboutScheduleTitle: 'Opening Hours', aboutLocationTitle: 'Location',
+        corkagePolicyLabel: 'Corkage Policy:', dayClosed: 'Closed',
+        day_1: 'Monday', day_2: 'Tuesday', day_3: 'Wednesday', day_4: 'Thursday', day_5: 'Friday', day_6: 'Saturday', day_7: 'Sunday',
+        amenityBlock_wine_exp: 'Wine Experience',
+        amenityBlock_house_comfort: 'Comfort & Amenities',
+        amenityBlock_store_services: 'Store & Delivery Services',
+        amenityBlock_payments: 'Payment Methods',
+        amenity_sommelier: 'In-House Sommelier',
+        amenity_by_the_glass: 'Wine by the Glass',
+        amenity_corkage: 'Corkage Policy',
+        amenity_climate_cellar: 'Climate-Controlled Cellar',
+        amenity_decanter_service: 'Decanting & Crystal Glassware',
+        amenity_tasting_flights: 'Wine Tastings & Flights',
+        amenity_reservations: 'Online Reservations',
+        amenity_pet_friendly: 'Pet Friendly',
+        amenity_parking_valet: 'Parking / Valet',
+        amenity_outdoor_area: 'Outdoor Seating',
+        amenity_accessibility: 'Wheelchair Accessible',
+        amenity_wifi: 'Free Wi-Fi',
+        amenity_private_room: 'Private Room / Events',
+        amenity_takeaway: 'Takeaway / Store Pickup',
+        amenity_delivery: 'Delivery Available',
+        amenity_in_store_tasting: 'In-Store Tasting',
+        amenity_gift_wrapping: 'Gift Packaging',
+        amenity_pay_credit: 'Credit Card',
+        amenity_pay_debit: 'Debit Card',
+        amenity_pay_pix: 'Pix',
+        amenity_pay_voucher: 'Meal Voucher'
       },
       es: {
         headerSubtitle: 'Carta Digital de Vinos',
@@ -2174,7 +2384,38 @@
         pwaGuideClose: 'Entendido',
         priceAll: 'Todos los precios', price0to150: 'Hasta R$ 150', price150to300: 'R$ 150 – R$ 300', price300to600: 'R$ 300 – R$ 600', price600plus: 'Más de R$ 600',
         sortDefault: 'Orden de la Casa', sortPriceAsc: 'Menor precio', sortPriceDesc: 'Mayor precio',
-        houseSuggestion: '★ Sugerencia de la Casa'
+        houseSuggestion: '★ Sugerencia de la Casa',
+        tabWineList: 'Carta de Vinos', tabAboutRestaurant: 'Sobre el Local', tabAboutStore: 'Sobre la Tienda',
+        btnOfficialSite: 'Sitio Oficial', btnReserveTable: 'Reservar Mesa', btnOpenMaps: 'Ver en Google Maps',
+        aboutStoryTitle: 'Nuestra Historia y Concepto', aboutAmenitiesTitle: 'Diferenciales y Comodidades',
+        aboutScheduleTitle: 'Horarios de Atención', aboutLocationTitle: 'Ubicación',
+        corkagePolicyLabel: 'Política de Descorche:', dayClosed: 'Cerrado',
+        day_1: 'Lunes', day_2: 'Martes', day_3: 'Miércoles', day_4: 'Jueves', day_5: 'Viernes', day_6: 'Sábado', day_7: 'Domingo',
+        amenityBlock_wine_exp: 'Experiencia con el Vino',
+        amenityBlock_house_comfort: 'Comodidades y Estructura',
+        amenityBlock_store_services: 'Servicios de Tienda y Delivery',
+        amenityBlock_payments: 'Formas de Pago',
+        amenity_sommelier: 'Sommelier en el Local',
+        amenity_by_the_glass: 'Vino por Copa',
+        amenity_corkage: 'Política de Descorche',
+        amenity_climate_cellar: 'Bodega Climatizada',
+        amenity_decanter_service: 'Servicio de Decantación y Cristal',
+        amenity_tasting_flights: 'Catas y Flights',
+        amenity_reservations: 'Reservas Online',
+        amenity_pet_friendly: 'Pet Friendly',
+        amenity_parking_valet: 'Estacionamiento / Valet',
+        amenity_outdoor_area: 'Terraza / Área Exterior',
+        amenity_accessibility: 'Accesibilidad',
+        amenity_wifi: 'Wi-Fi Gratuito',
+        amenity_private_room: 'Salón Privado / Eventos',
+        amenity_takeaway: 'Para Llevar / Retiro',
+        amenity_delivery: 'Servicio de Delivery',
+        amenity_in_store_tasting: 'Cata en Tienda',
+        amenity_gift_wrapping: 'Empaque para Regalo',
+        amenity_pay_credit: 'Tarjeta de Crédito',
+        amenity_pay_debit: 'Tarjeta de Débito',
+        amenity_pay_pix: 'Pix',
+        amenity_pay_voucher: 'Vales de Comida'
       }
     };
     function tf(key) { return (I18N_FULL[currentLang] && I18N_FULL[currentLang][key]) || key; }
@@ -2216,6 +2457,13 @@
       setTxtSafe('txtVenuesTitle', tf('venuesTitle'));
       setTxtSafe('txtVenuesDesc', tf('venuesDesc'));
       setTxtSafe('btnChangeVenue', tf('changeVenue'));
+      setTxtSafe('txtBtnOfficialSite', tf('btnOfficialSite'));
+      setTxtSafe('txtBtnReserveTable', tf('btnReserveTable'));
+      setTxtSafe('catTabBtn_wines', tf('tabWineList'));
+      const activeEstForTab = (typeof establishments !== 'undefined' && Array.isArray(establishments))
+        ? (establishments.find(e => e.id === currentEstId) || establishments[0])
+        : null;
+      setTxtSafe('catTabBtn_about', activeEstForTab && activeEstForTab.type === 'store' ? tf('tabAboutStore') : tf('tabAboutRestaurant'));
       setTxtSafe('catClosedNoticeTitle', tf('closedNoticeTitle'));
       setTxtSafe('catClosedNoticeText', tf('closedNoticeText'));
       const searchInput = document.getElementById('wineSearchInput');
@@ -2444,13 +2692,214 @@
       renderWineGrid();
     };
 
+    function updateCatalogTabsUI(est) {
+      const tabsBar = document.getElementById('catalogTabsBar');
+      const winesSec = document.getElementById('catalogWinesSection');
+      const aboutSec = document.getElementById('catalogAboutSection');
+      const btnWines = document.getElementById('catTabBtn_wines');
+      const btnAbout = document.getElementById('catTabBtn_about');
+
+      const aboutEnabled = Boolean(est && est.showAboutTab === true);
+      if (btnWines) btnWines.innerText = tf('tabWineList');
+      if (btnAbout) btnAbout.innerText = est && est.type === 'store' ? tf('tabAboutStore') : tf('tabAboutRestaurant');
+
+      if (!aboutEnabled) {
+        currentCatalogTab = 'wines';
+        if (tabsBar) tabsBar.classList.add('hidden');
+        if (winesSec) winesSec.classList.remove('hidden');
+        if (aboutSec) aboutSec.classList.add('hidden');
+        return;
+      }
+
+      if (tabsBar) tabsBar.classList.remove('hidden');
+      const activeClass = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-bold bg-vinnero-wine text-white shadow-sm transition whitespace-nowrap';
+      const inactiveClass = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-semibold text-vinnero-muted hover:text-vinnero-wine transition whitespace-nowrap';
+
+      if (currentCatalogTab === 'about') {
+        if (btnWines) btnWines.className = inactiveClass;
+        if (btnAbout) btnAbout.className = activeClass;
+        if (winesSec) winesSec.classList.add('hidden');
+        if (aboutSec) aboutSec.classList.remove('hidden');
+        renderAboutTab(est);
+      } else {
+        if (btnWines) btnWines.className = activeClass;
+        if (btnAbout) btnAbout.className = inactiveClass;
+        if (winesSec) winesSec.classList.remove('hidden');
+        if (aboutSec) aboutSec.classList.add('hidden');
+      }
+    }
+
+    window.setCatalogTab = function(tab) {
+      const est = establishments.find(e => e.id === currentEstId) || establishments[0];
+      if (!est || est.showAboutTab !== true) {
+        currentCatalogTab = 'wines';
+        updateCatalogTabsUI(est);
+        return;
+      }
+      const nextTab = tab === 'about' ? 'about' : 'wines';
+      const changedToAbout = nextTab === 'about' && currentCatalogTab !== 'about';
+      currentCatalogTab = nextTab;
+      updateCatalogTabsUI(est);
+      if (changedToAbout) {
+        trackAnalyticsEvent('visualizacao_sobre_casa');
+      }
+    };
+
+    function getVenueProfileText(est, field) {
+      if (!est) return '';
+      if (currentLang === 'pt') return est[field] || '';
+      const translated = est.profileI18n && est.profileI18n[currentLang] && est.profileI18n[currentLang][field];
+      if (typeof translated === 'string' && translated.trim()) return translated.trim();
+      return est[field] || '';
+    }
+
+    function renderAboutTab(est) {
+      const container = document.getElementById('catalogAboutSection');
+      if (!container || !est) return;
+
+      const cards = [];
+
+      // 1. História & Conceito
+      const storyText = getVenueProfileText(est, 'story').trim();
+      if (storyText) {
+        cards.push(`
+          <div class="bg-white rounded-3xl p-6 border border-vinnero-gold/30 shadow-sm space-y-3">
+            <h2 class="font-cinzel text-base sm:text-lg font-bold text-vinnero-wine">${tf('aboutStoryTitle')}</h2>
+            <p class="text-xs sm:text-sm text-vinnero-charcoal leading-relaxed whitespace-pre-line">${escapeHtml(storyText)}</p>
+          </div>
+        `);
+      }
+
+      // 2. Checklist Inteligente de Diferenciais & Comodidades (4 blocos)
+      const selectedAmenities = Array.isArray(est.amenities) ? est.amenities : [];
+      const corkageText = getVenueProfileText(est, 'corkageFee').trim();
+      const amenityBlocksHtml = AMENITIES_CATALOG.map(block => {
+        const activeItems = block.items.filter(itemKey => selectedAmenities.includes(itemKey));
+        if (activeItems.length === 0) return '';
+        const badgesHtml = activeItems.map(itemKey => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-vinnero-cream border border-vinnero-gold/35 text-xs font-medium text-vinnero-charcoal">
+            <svg class="w-3.5 h-3.5 text-vinnero-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span>${escapeHtml(tf('amenity_' + itemKey))}</span>
+          </span>
+        `).join('');
+
+        const corkageExtraHtml = (block.blockId === 'wine_exp' && activeItems.includes('corkage') && corkageText)
+          ? `<div class="mt-3 p-3 rounded-2xl bg-vinnero-gold/10 border border-vinnero-gold/35 text-xs text-vinnero-charcoal"><span class="font-bold text-vinnero-wine">${tf('corkagePolicyLabel')}</span> ${escapeHtml(corkageText)}</div>`
+          : '';
+
+        return `
+          <div class="space-y-2.5">
+            <h3 class="text-[11px] font-bold uppercase tracking-wider text-vinnero-gold">${escapeHtml(tf(block.titleKey))}</h3>
+            <div class="flex flex-wrap gap-2">${badgesHtml}</div>
+            ${corkageExtraHtml}
+          </div>
+        `;
+      }).filter(Boolean).join('<div class="border-t border-vinnero-gold/15"></div>');
+
+      if (amenityBlocksHtml) {
+        cards.push(`
+          <div class="bg-white rounded-3xl p-6 border border-vinnero-gold/30 shadow-sm space-y-5">
+            <h2 class="font-cinzel text-base sm:text-lg font-bold text-vinnero-wine">${tf('aboutAmenitiesTitle')}</h2>
+            <div class="space-y-4">${amenityBlocksHtml}</div>
+          </div>
+        `);
+      }
+
+      // 3. Horários de Funcionamento (Segunda a Domingo)
+      if (est.weeklySchedule && typeof est.weeklySchedule === 'object') {
+        const rowsHtml = [1, 2, 3, 4, 5, 6, 7].map(dayNum => {
+          const s = est.weeklySchedule[dayNum];
+          let hoursDisplay = `<span class="text-rose-700 font-semibold">${tf('dayClosed')}</span>`;
+          if (s && s.active) {
+            const parts = [];
+            if (s.lunchOpen && s.lunchClose) parts.push(`${tf('scheduleLunch')} ${s.lunchOpen} ${tf('scheduleTo')} ${s.lunchClose}`);
+            if (s.dinnerOpen && s.dinnerClose) parts.push(`${tf('scheduleDinner')} ${s.dinnerOpen} ${tf('scheduleTo')} ${s.dinnerClose}`);
+            hoursDisplay = `<span class="text-vinnero-charcoal font-medium text-right">${escapeHtml(parts.join(' | ') || tf('scheduleOnRequest'))}</span>`;
+          }
+          return `
+            <div class="flex items-center justify-between gap-3 py-2 border-b border-vinnero-gold/15 last:border-b-0 text-xs">
+              <span class="font-semibold text-vinnero-wine shrink-0">${tf('day_' + dayNum)}</span>
+              ${hoursDisplay}
+            </div>
+          `;
+        }).join('');
+
+        cards.push(`
+          <div class="bg-white rounded-3xl p-6 border border-vinnero-gold/30 shadow-sm space-y-3">
+            <h2 class="font-cinzel text-base sm:text-lg font-bold text-vinnero-wine">${tf('aboutScheduleTitle')}</h2>
+            <div>${rowsHtml}</div>
+          </div>
+        `);
+      }
+
+      // 4. Localização + Botão Google Maps
+      const displayAddress = (est.address || '').trim() || (est.city || '').trim();
+      if (displayAddress) {
+        const mapsQuery = encodeURIComponent((est.address || '').trim() || `${est.name}, ${est.city || ''}`);
+        cards.push(`
+          <div class="bg-white rounded-3xl p-6 border border-vinnero-gold/30 shadow-sm space-y-4">
+            <h2 class="font-cinzel text-base sm:text-lg font-bold text-vinnero-wine">${tf('aboutLocationTitle')}</h2>
+            <p class="text-xs sm:text-sm text-vinnero-charcoal leading-relaxed">${escapeHtml(displayAddress)}</p>
+            <div>
+              <a href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-vinnero-wine text-white text-xs font-bold hover:bg-vinnero-wineDark transition shadow-sm">
+                <svg class="w-4 h-4 text-vinnero-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>${tf('btnOpenMaps')}</span>
+              </a>
+            </div>
+          </div>
+        `);
+      }
+
+      container.innerHTML = cards.join('');
+    }
+
     function renderCatalog() {
       const est = establishments.find(e => e.id === currentEstId) || establishments[0];
       document.getElementById('catEstName').innerText = est.name;
       document.getElementById('catEstCity').innerText = est.city || 'Nova Lima, MG';
       document.getElementById('catEstLogo').src = est.logo;
       document.getElementById('catEstTypeBadge').innerText = est.type === 'store' ? tf('venueTypeStore') : tf('venueTypeRestaurant');
-      
+
+      // Foto de capa opcional
+      const coverBox = document.getElementById('catEstCoverBox');
+      const coverImg = document.getElementById('catEstCoverImg');
+      const logoWrap = document.getElementById('catEstLogoWrap');
+      if (coverBox && coverImg && logoWrap) {
+        if (est.coverImage && String(est.coverImage).trim()) {
+          coverImg.src = est.coverImage;
+          coverBox.classList.remove('hidden');
+          logoWrap.className = 'w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-vinnero-cream p-2 border border-vinnero-gold/40 flex items-center justify-center shrink-0 shadow-md overflow-hidden -mt-10 sm:-mt-12 relative z-10 ring-2 ring-white';
+        } else {
+          coverImg.src = '';
+          coverBox.classList.add('hidden');
+          logoWrap.className = 'w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-vinnero-cream p-2 border border-vinnero-gold/40 flex items-center justify-center shrink-0 shadow-inner overflow-hidden';
+        }
+      }
+
+      // Botões externos opcionais (Site Oficial e Reservar Mesa)
+      const websiteBtn = document.getElementById('btnEstWebsite');
+      if (websiteBtn) {
+        const cleanSite = normalizeExternalUrl(est.websiteUrl);
+        if (est.showWebsite && cleanSite) {
+          websiteBtn.href = cleanSite;
+          websiteBtn.classList.remove('hidden');
+        } else {
+          websiteBtn.href = '#';
+          websiteBtn.classList.add('hidden');
+        }
+      }
+      const reservationBtn = document.getElementById('btnEstReservation');
+      if (reservationBtn) {
+        const cleanReserve = normalizeExternalUrl(est.reservationUrl);
+        if (est.showReservation && cleanReserve) {
+          reservationBtn.href = cleanReserve;
+          reservationBtn.classList.remove('hidden');
+        } else {
+          reservationBtn.href = '#';
+          reservationBtn.classList.add('hidden');
+        }
+      }
+
       const badge = document.getElementById('catEstStatusBadge');
       const closedNotice = document.getElementById('catClosedNotice');
       if (est.type === 'store') {
@@ -2469,6 +2918,8 @@
           document.getElementById('catClosedHoursBox').innerText = formatVenueSchedule(est);
         }
       }
+
+      updateCatalogTabsUI(est);
       renderDynamicFilters(est);
       renderWineGrid();
     }
@@ -2934,7 +3385,180 @@
       if (qrCodeImg) {
         qrCodeImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=' + encodeURIComponent(venueUrl);
       }
+
+      // Carregar aba Perfil & Guia
+      const coverInput = document.getElementById('opCoverImageInput');
+      if (coverInput) coverInput.value = '';
+      const coverVal = document.getElementById('opCoverImageValue');
+      if (coverVal) coverVal.value = est.coverImage || '';
+      const coverWrap = document.getElementById('opCoverPreviewWrap');
+      const coverImg = document.getElementById('opCoverPreviewImg');
+      const removeCoverBtn = document.getElementById('btnOpRemoveCover');
+      if (coverWrap && coverImg && removeCoverBtn) {
+        if (est.coverImage) {
+          coverImg.src = est.coverImage;
+          coverWrap.classList.remove('hidden');
+          removeCoverBtn.classList.remove('hidden');
+        } else {
+          coverImg.src = '';
+          coverWrap.classList.add('hidden');
+          removeCoverBtn.classList.add('hidden');
+        }
+      }
+
+      if (document.getElementById('opShowWebsite')) document.getElementById('opShowWebsite').checked = !!est.showWebsite;
+      if (document.getElementById('opWebsiteUrl')) document.getElementById('opWebsiteUrl').value = est.websiteUrl || '';
+      if (document.getElementById('opShowReservation')) document.getElementById('opShowReservation').checked = !!est.showReservation;
+      if (document.getElementById('opReservationUrl')) document.getElementById('opReservationUrl').value = est.reservationUrl || '';
+      if (document.getElementById('opShowAboutTab')) document.getElementById('opShowAboutTab').checked = !!est.showAboutTab;
+      if (document.getElementById('opVenueAddress')) document.getElementById('opVenueAddress').value = est.address || '';
+      if (document.getElementById('opVenueStory')) document.getElementById('opVenueStory').value = est.story || '';
+      if (document.getElementById('opCorkageFee')) document.getElementById('opCorkageFee').value = est.corkageFee || '';
+
+      const checklistBox = document.getElementById('opAmenitiesChecklist');
+      if (checklistBox) {
+        const currentAmenities = Array.isArray(est.amenities) ? est.amenities : [];
+        checklistBox.innerHTML = AMENITIES_CATALOG.map(block => {
+          const blockTitle = (I18N_FULL.pt && I18N_FULL.pt[block.titleKey]) || block.blockId;
+          const checkboxesHtml = block.items.map(itemKey => {
+            const labelPt = (I18N_FULL.pt && I18N_FULL.pt['amenity_' + itemKey]) || itemKey;
+            const checked = currentAmenities.includes(itemKey) ? 'checked' : '';
+            const extraOnChange = itemKey === 'corkage' ? ' onchange="toggleCorkageFeeField()"' : '';
+            return `
+              <label class="flex items-center gap-2 p-2 rounded-xl bg-vinnero-cream/60 border border-vinnero-gold/20 hover:border-vinnero-gold/50 cursor-pointer select-none transition">
+                <input type="checkbox" id="opAmenity_${itemKey}" value="${itemKey}" ${checked}${extraOnChange} class="w-3.5 h-3.5 rounded border-vinnero-gold/50 text-vinnero-wine focus:ring-vinnero-wine/30 shrink-0">
+                <span class="text-[11px] font-medium text-vinnero-charcoal leading-tight">${escapeHtml(labelPt)}</span>
+              </label>
+            `;
+          }).join('');
+
+          return `
+            <div class="p-3 rounded-2xl bg-white border border-vinnero-gold/25 space-y-2">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-vinnero-gold">${escapeHtml(blockTitle)}</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${checkboxesHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+      toggleCorkageFeeField();
     }
+
+    window.toggleCorkageFeeField = function() {
+      const corkageCb = document.getElementById('opAmenity_corkage');
+      const corkageBox = document.getElementById('opCorkageFeeBox');
+      if (!corkageBox) return;
+      if (corkageCb && corkageCb.checked) {
+        corkageBox.classList.remove('hidden');
+      } else {
+        corkageBox.classList.add('hidden');
+      }
+    };
+
+    window.handleOperatingCoverUpload = function(input) {
+      const file = input && input.files ? input.files[0] : null;
+      if (!file) return;
+      showToast('Otimizando foto de capa...');
+      resizeImageToCanvas(file, 1200, 500, 0.8, function(optimizedBase64) {
+        const coverVal = document.getElementById('opCoverImageValue');
+        const coverWrap = document.getElementById('opCoverPreviewWrap');
+        const coverImg = document.getElementById('opCoverPreviewImg');
+        const removeCoverBtn = document.getElementById('btnOpRemoveCover');
+        if (coverVal) coverVal.value = optimizedBase64;
+        if (coverImg) coverImg.src = optimizedBase64;
+        if (coverWrap) coverWrap.classList.remove('hidden');
+        if (removeCoverBtn) removeCoverBtn.classList.remove('hidden');
+        showToast('Foto de capa pronta! Clique em Salvar Perfil.');
+      });
+    };
+
+    window.removeOperatingCoverImage = function() {
+      const coverInput = document.getElementById('opCoverImageInput');
+      const coverVal = document.getElementById('opCoverImageValue');
+      const coverWrap = document.getElementById('opCoverPreviewWrap');
+      const coverImg = document.getElementById('opCoverPreviewImg');
+      const removeCoverBtn = document.getElementById('btnOpRemoveCover');
+      if (coverInput) coverInput.value = '';
+      if (coverVal) coverVal.value = '';
+      if (coverImg) coverImg.src = '';
+      if (coverWrap) coverWrap.classList.add('hidden');
+      if (removeCoverBtn) removeCoverBtn.classList.add('hidden');
+      showToast('Capa removida. Clique em Salvar Perfil para confirmar.');
+    };
+
+    window.saveOperatingProfile = async function() {
+      const est = establishments.find(e => e.id === operatingEstId);
+      if (!est) return;
+
+      const saveBtn = document.getElementById('btnSaveOperatingProfile');
+      const originalBtnText = saveBtn ? saveBtn.innerText : 'Salvar Perfil & Traduzir (EN/ES)';
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.innerText = 'Salvando e traduzindo...';
+      }
+
+      try {
+        est.coverImage = (document.getElementById('opCoverImageValue') ? document.getElementById('opCoverImageValue').value : '').trim();
+        est.showWebsite = !!(document.getElementById('opShowWebsite') && document.getElementById('opShowWebsite').checked);
+        est.websiteUrl = (document.getElementById('opWebsiteUrl') ? document.getElementById('opWebsiteUrl').value : '').trim();
+        est.showReservation = !!(document.getElementById('opShowReservation') && document.getElementById('opShowReservation').checked);
+        est.reservationUrl = (document.getElementById('opReservationUrl') ? document.getElementById('opReservationUrl').value : '').trim();
+        est.showAboutTab = !!(document.getElementById('opShowAboutTab') && document.getElementById('opShowAboutTab').checked);
+        est.address = (document.getElementById('opVenueAddress') ? document.getElementById('opVenueAddress').value : '').trim();
+        est.story = (document.getElementById('opVenueStory') ? document.getElementById('opVenueStory').value : '').trim();
+        est.corkageFee = (document.getElementById('opCorkageFee') ? document.getElementById('opCorkageFee').value : '').trim();
+
+        const selectedAmenities = [];
+        AMENITIES_CATALOG.forEach(block => {
+          block.items.forEach(itemKey => {
+            const cb = document.getElementById(`opAmenity_${itemKey}`);
+            if (cb && cb.checked) selectedAmenities.push(itemKey);
+          });
+        });
+        est.amenities = selectedAmenities;
+
+        let translatedOk = false;
+        if (est.story || est.corkageFee) {
+          try {
+            const resp = await fetch('/api/translate-wine', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                story: est.story,
+                corkageFee: est.corkageFee
+              })
+            });
+            if (resp.ok) {
+              const data = await resp.json().catch(() => null);
+              if (data && data.en && data.es) {
+                est.profileI18n = {
+                  en: {
+                    story: data.en.story || '',
+                    corkageFee: data.en.corkageFee || ''
+                  },
+                  es: {
+                    story: data.es.story || '',
+                    corkageFee: data.es.corkageFee || ''
+                  }
+                };
+                translatedOk = true;
+              }
+            }
+          } catch (err) {}
+        } else {
+          est.profileI18n = null;
+        }
+
+        persistState();
+        renderHub();
+        if (currentView === 'catalog') renderCatalog();
+        showToast(translatedOk ? '✨ Perfil salvo e traduzido (PT/EN/ES)!' : 'Perfil do estabelecimento salvo com sucesso!');
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.innerText = originalBtnText;
+        }
+      }
+    };
 
     window.downloadVenueQRCode = function() {
       const venueUrl = window.location.origin + window.location.pathname + '?est=' + operatingEstId;
@@ -3305,6 +3929,7 @@
         return;
       }
       currentEstId = estId;
+      currentCatalogTab = 'wines';
       filterState = { country: 'all', region: 'all', type: 'all' };
       priceRangeFilter = 'all';
       wineSortOrder = 'default';
@@ -3409,7 +4034,7 @@
     window.closeOperacaoModal = function() { document.getElementById('operacaoModal').classList.add('hidden'); };
 
     window.setOpTab = function(tab) {
-      ['wines', 'hours', 'venue', 'analytics'].forEach(t => {
+      ['wines', 'hours', 'venue', 'profile', 'analytics'].forEach(t => {
         const btn = document.getElementById(`opTab_${t}`);
         if (btn) btn.className = t === tab ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-vinnero-wine text-white transition whitespace-nowrap' : 'px-3 py-1.5 rounded-lg text-xs font-medium text-vinnero-muted hover:text-vinnero-wine transition whitespace-nowrap';
         const content = document.getElementById(`opContent_${t}`);
