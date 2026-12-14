@@ -2,6 +2,9 @@ const DEFAULT_MODELS = ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.8
 const RETRYABLE_STATUSES = new Set([404, 408, 429, 500, 502, 503, 504]);
 const REQUEST_TIMEOUT_MS = 12000;
 
+const WINE_KEYS = ['country', 'tastingNotes', 'pairingSuggestion', 'wineryHistory'];
+const PROFILE_KEYS = ['story', 'corkageFee'];
+
 function getModelList() {
   const customModel = typeof process.env.GEMINI_MODEL === 'string' ? process.env.GEMINI_MODEL.trim() : '';
   return customModel ? [...new Set([customModel, ...DEFAULT_MODELS])] : DEFAULT_MODELS;
@@ -103,46 +106,51 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Corpo da requisição JSON inválido.' });
   }
 
-  const inputFields = {
-    country: normalizeText(body.country),
-    tastingNotes: normalizeText(body.tastingNotes),
-    pairingSuggestion: normalizeText(body.pairingSuggestion),
-    wineryHistory: normalizeText(body.wineryHistory),
-  };
+  const hasWineInput = WINE_KEYS.some((k) => k in body);
+  const hasProfileInput = PROFILE_KEYS.some((k) => k in body);
 
-  if (
-    !inputFields.country &&
-    !inputFields.tastingNotes &&
-    !inputFields.pairingSuggestion &&
-    !inputFields.wineryHistory
-  ) {
-    return res.status(200).json({
-      en: { country: '', tastingNotes: '', pairingSuggestion: '', wineryHistory: '' },
-      es: { country: '', tastingNotes: '', pairingSuggestion: '', wineryHistory: '' },
+  // Mantém 100% de retrocompatibilidade para chamadas de vinho e inclui story/corkageFee quando enviados
+  const activeKeys = [];
+  if (hasWineInput || !hasProfileInput) {
+    activeKeys.push(...WINE_KEYS);
+  }
+  if (hasProfileInput) {
+    PROFILE_KEYS.forEach((k) => {
+      if (k in body) activeKeys.push(k);
     });
   }
 
-  const prompt = `Você é um tradutor especializado em enologia e gastronomia para cartas de vinhos de alto padrão.
+  const inputFields = {};
+  activeKeys.forEach((k) => {
+    inputFields[k] = normalizeText(body[k]);
+  });
+
+  const hasAnyContent = activeKeys.some((k) => Boolean(inputFields[k]));
+  if (!hasAnyContent) {
+    const emptyBlock = {};
+    activeKeys.forEach((k) => {
+      emptyBlock[k] = '';
+    });
+    return res.status(200).json({
+      en: { ...emptyBlock },
+      es: { ...emptyBlock },
+    });
+  }
+
+  const schemaBlock = {};
+  activeKeys.forEach((k) => {
+    schemaBlock[k] = '...';
+  });
+
+  const prompt = `Você é um tradutor especializado em enologia, hospitalidade e gastronomia para cartas de vinhos e perfis de restaurantes/lojas de alto padrão.
 
 Traduza os campos abaixo do Português (pt-BR) para Inglês ("en") e Espanhol ("es"), retornando EXATAMENTE este formato JSON:
-{
-  "en": {
-    "country": "...",
-    "tastingNotes": "...",
-    "pairingSuggestion": "...",
-    "wineryHistory": "..."
-  },
-  "es": {
-    "country": "...",
-    "tastingNotes": "...",
-    "pairingSuggestion": "...",
-    "wineryHistory": "..."
-  }
-}
+${JSON.stringify({ en: schemaBlock, es: schemaBlock }, null, 2)}
 
-Regras enológicas obrigatórias:
-- Traduza apenas textos descritivos e nomes de países.
-- Preserve termos enológicos consagrados, nomes de uvas/castas, denominações de origem, terroirs e nomes próprios de vinícolas (ex: Reserva, Gran Reserva, Brut, Terroir, DOCG, Mendoza, Douro).
+Regras enológicas e editoriais obrigatórias:
+- Traduza de forma natural, elegante e fluente apenas textos descritivos, políticas de serviço (como rolha/corkage) e nomes de países.
+- Preserve termos enológicos consagrados, nomes de uvas/castas, denominações de origem, terroirs e nomes próprios de vinícolas, restaurantes ou cidades (ex: Reserva, Gran Reserva, Brut, Terroir, DOCG, Mendoza, Douro).
+- Preserve valores monetários (ex: R$ 80,00) sem converter moeda.
 - NÃO invente, complete ou adicione informações que não existam nos campos enviados.
 - Se um campo de entrada estiver vazio (""), retorne obrigatoriamente string vazia ("") para esse campo em "en" e "es".
 
@@ -179,14 +187,13 @@ ${JSON.stringify(inputFields, null, 2)}`;
       });
     }
 
-    const buildLang = (langBlock) => ({
-      country: inputFields.country ? normalizeText(langBlock?.country) : '',
-      tastingNotes: inputFields.tastingNotes ? normalizeText(langBlock?.tastingNotes) : '',
-      pairingSuggestion: inputFields.pairingSuggestion
-        ? normalizeText(langBlock?.pairingSuggestion)
-        : '',
-      wineryHistory: inputFields.wineryHistory ? normalizeText(langBlock?.wineryHistory) : '',
-    });
+    const buildLang = (langBlock) => {
+      const out = {};
+      activeKeys.forEach((k) => {
+        out[k] = inputFields[k] ? normalizeText(langBlock?.[k]) : '';
+      });
+      return out;
+    };
 
     return res.status(200).json({
       en: buildLang(parsed?.en),
@@ -194,7 +201,7 @@ ${JSON.stringify(inputFields, null, 2)}`;
     });
   } catch (err) {
     return res.status(500).json({
-      error: err?.message || 'Erro interno ao traduzir os dados do vinho.',
+      error: err?.message || 'Erro interno ao traduzir os dados.',
     });
   }
 };
