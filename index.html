@@ -199,7 +199,7 @@
         <div class="relative z-10 max-w-2xl space-y-3">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vinnero-gold/20 text-vinnero-gold text-xs font-semibold tracking-wider uppercase border border-vinnero-gold/40">
             <span class="w-2 h-2 rounded-full bg-vinnero-gold animate-pulse"></span>
-            <span id="txtBannerBadge">Carta Digital de Vinhos</span>
+            <span id="txtBannerBadge">Guia de Vinhos</span>
           </div>
           <h1 id="txtBannerTitle" class="font-cinzel text-2xl sm:text-4xl font-bold leading-tight text-white">
             Descubra Nossos Rótulos & Experiências
@@ -211,12 +211,16 @@
         <div class="absolute -right-10 -bottom-10 w-64 h-64 rounded-full bg-vinnero-gold/10 blur-3xl pointer-events-none"></div>
       </div>
 
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 w-full max-w-full touch-pan-x overscroll-x-contain">
+      <div class="flex flex-wrap items-center gap-2 pb-1 w-full max-w-full">
         <button onclick="setEstFilter('restaurant')" id="filterEst_restaurant" class="px-4 py-2 rounded-xl text-xs font-bold bg-vinnero-wine text-white shadow-sm transition whitespace-nowrap shrink-0">
           Restaurantes & Bares
         </button>
         <button onclick="setEstFilter('store')" id="filterEst_store" class="px-4 py-2 rounded-xl text-xs font-medium bg-white text-vinnero-muted hover:text-vinnero-wine border border-vinnero-gold/20 transition whitespace-nowrap shrink-0">
           Lojas Especializadas
+        </button>
+        <button type="button" onclick="handleWineryCategoryClick()" id="filterEst_wineries" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-white/80 text-vinnero-muted/90 hover:text-vinnero-wine hover:bg-white border border-vinnero-gold/30 transition whitespace-nowrap shrink-0">
+          <span id="txtFilterWineries">Vinícolas</span>
+          <span id="badgeFilterWineries" class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold leading-none bg-vinnero-gold/20 text-vinnero-wine border border-vinnero-gold/40">Em breve</span>
         </button>
       </div>
 
@@ -1292,6 +1296,10 @@
 
     let wineSearchQuery = '';
 
+    /* ==================== MÓDULO VINÍCOLAS (LANÇAMENTO JAN/2027) ==================== */
+    const VINICOLAS_ATIVO = false;
+    const VINICOLAS_URL = 'https://vinicolas.vinnero.com.br';
+
     /* ==================== CONFIGURAÇÃO SUPABASE ==================== */
     const DEFAULT_SUPABASE_URL = 'https://jooagqrgwgtxrmldvwcf.supabase.co';
     const DEFAULT_SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impvb2FncXJnd2d0eHJtbGR2d2NmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyMzIzMDcsImV4cCI6MjEwODgwODMwN30.6v9s9gMfQUMQM-CJdcXQdGzGhJdBkYAxDmLxnUmwpsc';
@@ -2187,9 +2195,10 @@
         ageGateDesc: 'Este catálogo contém bebidas alcoólicas. A venda e o consumo são proibidos para menores de 18 anos (Art. 81, II do ECA e Lei Federal nº 13.106/2015).',
         ageGateNo: 'Não, sou menor',
         ageGateYes: 'Sim, sou maior de 18',
-        bannerBadge: 'Carta Digital de Vinhos', bannerTitle: 'Descubra Nossos Rótulos & Experiências',
+        bannerBadge: 'Guia de Vinhos', bannerTitle: 'Descubra Nossos Rótulos & Experiências',
         bannerSubtitle: 'Selecione um restaurante para consultar a carta de vinhos à mesa ou explore nossas lojas especializadas.',
         filterAll: 'Todos', filterRestaurants: 'Restaurantes & Bares', filterStores: 'Lojas Especializadas',
+        filterWineries: 'Vinícolas', filterWineriesBadge: 'Em breve', toastWineriesComingSoon: 'Vinnero Vinícolas — lançamento em janeiro de 2027.',
         venueTypeRestaurant: 'Restaurante & Bar', venueTypeStore: 'Loja Especializada',
         whatsappService: 'Atendimento WhatsApp', directOrdersAvailable: 'Disponível para pedidos diretos', viewCatalog: 'Ver Catálogo',
         scheduleClosedToday: 'Hoje: Fechado', scheduleLunch: 'Almoço:', scheduleDinner: 'Jantar:', scheduleTo: 'às', scheduleOnRequest: 'Horário sob consulta',
@@ -2266,9 +2275,10 @@
         ageGateDesc: 'This catalog contains alcoholic beverages. Sale and consumption are prohibited for anyone under 18 years of age (Brazilian Law No. 13.106/2015).',
         ageGateNo: 'No, I am under 18',
         ageGateYes: 'Yes, I am 18 or older',
-        bannerBadge: 'Digital Wine List', bannerTitle: 'Discover Our Labels & Experiences',
+        bannerBadge: 'Wine Guide', bannerTitle: 'Discover Our Labels & Experiences',
         bannerSubtitle: 'Select a restaurant to browse the wine list at your table or explore our specialized boutique stores.',
         filterAll: 'All', filterRestaurants: 'Restaurants & Bars', filterStores: 'Wine Boutiques',
+        filterWineries: 'Wineries', filterWineriesBadge: 'Soon', toastWineriesComingSoon: 'Vinnero Wineries — launching January 2027.',
         venueTypeRestaurant: 'Restaurant & Bar', venueTypeStore: 'Wine Boutique',
         whatsappService: 'WhatsApp Service', directOrdersAvailable: 'Available for direct orders', viewCatalog: 'View Catalog',
         scheduleClosedToday: 'Today: Closed', scheduleLunch: 'Lunch:', scheduleDinner: 'Dinner:', scheduleTo: 'to', scheduleOnRequest: 'Hours upon request',
@@ -2345,9 +2355,10 @@
         ageGateDesc: 'Este catálogo contiene bebidas alcohólicas. La venta y el consumo están prohibidos para menores de 18 años (Ley Federal nº 13.106/2015).',
         ageGateNo: 'No, soy menor',
         ageGateYes: 'Sí, soy mayor de 18',
-        bannerBadge: 'Carta Digital de Vinos', bannerTitle: 'Descubra Nuestras Etiquetas y Experiencias',
+        bannerBadge: 'Guía de Vinos', bannerTitle: 'Descubra Nuestras Etiquetas y Experiencias',
         bannerSubtitle: 'Seleccione un restaurante para consultar la carta de vinos en mesa o explore nuestras tiendas especializadas.',
         filterAll: 'Todos', filterRestaurants: 'Restaurantes y Bares', filterStores: 'Tiendas Especializadas',
+        filterWineries: 'Bodegas', filterWineriesBadge: 'Próximamente', toastWineriesComingSoon: 'Vinnero Bodegas — lanzamiento en enero de 2027.',
         venueTypeRestaurant: 'Restaurante y Bar', venueTypeStore: 'Tienda Especializada',
         whatsappService: 'Atención por WhatsApp', directOrdersAvailable: 'Disponible para pedidos directos', viewCatalog: 'Ver Catálogo',
         scheduleClosedToday: 'Hoy: Cerrado', scheduleLunch: 'Almuerzo:', scheduleDinner: 'Cena:', scheduleTo: 'a', scheduleOnRequest: 'Horario bajo consulta',
@@ -2454,6 +2465,9 @@
       setTxtSafe('txtBannerSubtitle', tf('bannerSubtitle'));
       setTxtSafe('filterEst_restaurant', tf('filterRestaurants'));
       setTxtSafe('filterEst_store', tf('filterStores'));
+      setTxtSafe('txtFilterWineries', tf('filterWineries'));
+      setTxtSafe('badgeFilterWineries', tf('filterWineriesBadge'));
+      syncWineryCategoryState();
       setTxtSafe('txtVenuesTitle', tf('venuesTitle'));
       setTxtSafe('txtVenuesDesc', tf('venuesDesc'));
       setTxtSafe('btnChangeVenue', tf('changeVenue'));
@@ -2632,6 +2646,29 @@
         }
       });
       renderHub();
+    };
+
+    function syncWineryCategoryState() {
+      const btn = document.getElementById('filterEst_wineries');
+      const badge = document.getElementById('badgeFilterWineries');
+      if (badge) badge.classList.toggle('hidden', !!VINICOLAS_ATIVO);
+      if (btn) {
+        btn.className = VINICOLAS_ATIVO
+          ? 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-white text-vinnero-muted hover:text-vinnero-wine border border-vinnero-gold/20 transition whitespace-nowrap shrink-0'
+          : 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-white/80 text-vinnero-muted/90 hover:text-vinnero-wine hover:bg-white border border-vinnero-gold/30 transition whitespace-nowrap shrink-0';
+      }
+    }
+
+    window.handleWineryCategoryClick = function() {
+      if (!VINICOLAS_ATIVO) {
+        showToast(tf('toastWineriesComingSoon'));
+        return;
+      }
+      const targetUrl = new URL(VINICOLAS_URL);
+      if (currentLang && currentLang !== 'pt') {
+        targetUrl.searchParams.set('lang', currentLang);
+      }
+      window.location.href = targetUrl.toString();
     };
 
     /* ==================== MODO DE VISUALIZAÇÃO (CARDS VS LISTA) ==================== */
